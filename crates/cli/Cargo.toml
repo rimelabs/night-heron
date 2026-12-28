@@ -1,0 +1,43 @@
+[package]
+name = "night-heron-cli"
+description = "Command-line text normalizer for Night Heron grammars and optional ONNX span scorer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["text-normalization", "tts", "nlp", "fst", "cli"]
+categories = ["command-line-utilities", "text-processing"]
+include = ["LICENSE", "NOTICE", "README.md", "src/**/*"]
+
+[[bin]]
+name = "night-heron"
+path = "src/main.rs"
+doc = false
+
+[features]
+default = ["scorer", "ort-download-binaries"]
+ort-download-binaries = [
+  "night-heron/ort-download-binaries",
+  "night-heron-normalizer/ort-download-binaries",
+]
+scorer = [
+  "dep:tracing-subscriber",
+  "night-heron/scorer",
+  "night-heron-normalizer/scorer",
+]
+cuda = ["scorer", "night-heron/cuda", "night-heron-normalizer/cuda"]
+ort-load-dynamic = [
+  "scorer",
+  "night-heron/ort-load-dynamic",
+  "night-heron-normalizer/ort-load-dynamic",
+]
+
+[dependencies]
+clap = { workspace = true }
+night-heron = { version = "0.1.0", path = "../night-heron", default-features = false }
+night-heron-normalizer = { version = "0.1.0", path = "../normalizer", default-features = false }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "ansi"], optional = true }

@@ -1,0 +1,245 @@
+Night Heron
+Copyright 2026 Rime Labs, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License"). See LICENSE.
+
+Third-party software, models, and data included in or used to build Night Heron
+and its release bundles remain subject to their respective licenses below.
+
+========================================================================
+1. openfst-rs, OpenFST 1.8.5, and Pynini (Apache-2.0)
+========================================================================
+
+openfst-rs
+Copyright 2026 Rime Labs, Inc.
+
+Licensed under the Apache License, Version 2.0.
+https://github.com/rimelabs/openfst-rs
+
+This software links against openfst-sys, which includes a trimmed copy of the
+source code of OpenFST 1.8.5 (vendored from
+https://github.com/google-research/openfst at tag 1.8.5), a library for
+constructing, combining, optimizing, and searching weighted finite-state
+transducers.
+
+OpenFST
+Copyright 2005-2026 Google LLC
+
+Licensed under the Apache License, Version 2.0.
+https://www.openfst.org
+
+Pynini (compile-time WFST grammar toolchain used to build release archives)
+Licensed under the Apache License, Version 2.0.
+https://www.openfst.org/twiki/bin/view/GRM/Pynini
+
+========================================================================
+2. Unicode CLDR (48.2.3), Unicode Confusables (UTS #39 18.0.0), and
+   Unicode Character Database (15.1.0 / 18.0.0) (Unicode-3.0)
+========================================================================
+
+Embedded locale and unit metadata in `night-heron-structure` and compiled
+grammar data derive in part from:
+
+  CLDR JSON 48.2.3:  https://github.com/unicode-org/cldr-json/releases/tag/48.2.3
+  UTS #39 18.0.0:    https://www.unicode.org/Public/18.0.0/security/confusables.txt
+  Unicode Standard:  https://www.unicode.org/
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 2015-2024 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+SPDX-License-Identifier: Unicode-3.0
+
+========================================================================
+3. Google libphonenumber 9.0.40 (Apache-2.0)
+========================================================================
+
+Embedded telephone grouping metadata in `night-heron-structure` and compiled
+grammar data derive in part from Google libphonenumber 9.0.40
+(`PhoneNumberMetadata.xml`).
+
+Copyright (C) 2009-2026 The Libphonenumber Authors / Google LLC
+Licensed under the Apache License, Version 2.0.
+https://github.com/google/libphonenumber/releases/tag/v9.0.40
+
+========================================================================
+4. Public Suffix List (Mozilla Public License, v. 2.0 — MPL-2.0)
+========================================================================
+
+Notice pursuant to MPL-2.0 Sections 3.2 and 3.3:
+The top-level domain and public-suffix rules compiled into the English
+grammar release bundle (`classify.far` and `tables.tsv`
+`top_level_domain_table`) are derived from the ICANN section of the Public
+Suffix List and remain subject to the terms of the Mozilla Public License,
+v. 2.0 (MPL-2.0), rather than the Apache License, Version 2.0.
+
+  Source:  https://github.com/publicsuffix/list/blob/5dd321ffe02039e2431382a095cf80e27ff5eb94/public_suffix_list.dat
+  Raw URL: https://raw.githubusercontent.com/publicsuffix/list/5dd321ffe02039e2431382a095cf80e27ff5eb94/public_suffix_list.dat
+  Commit:  5dd321ffe02039e2431382a095cf80e27ff5eb94
+  SHA-256: 9b4827a9e428a0192a9ea0a6b7804a4cc653d5f39a03456d3b17447b86d78de9
+  License: https://mozilla.org/MPL/2.0/
+
+========================================================================
+5. jhu-clsp/ettin-encoder-68m (Span Scorer Backbone & Tokenizer — MIT)
+========================================================================
+
+The optional English neural span scorer (`span_scorer.onnx`) is fine-tuned
+from `jhu-clsp/ettin-encoder-68m`, and the files under `tokenizer/`
+(`tokenizer.json`, `tokenizer_config.json`, `special_tokens_map.json`) are
+redistributed from that release.
+
+  Model Card: https://huggingface.co/jhu-clsp/ettin-encoder-68m
+  HF Commit:  ac19ae4bc51093b31c475665ac872a936d056cc2
+  Repository: https://github.com/jhu-clsp/ettin-encoder-vs-decoder
+  Git Commit: 6cbf954a2ecaa7c753be6468a1bccdef401d5f93
+  Citation:   Orion Weller, Kathryn Ricci, Marc Marone, Antoine Chaffin,
+              Dawn Lawrie, Benjamin Van Durme, "Seq vs Seq: An Open Suite
+              of Paired Encoders and Decoders" (arXiv:2507.11412, 2025).
+
+MIT License
+
+Copyright (c) 2025 Johns Hopkins University Center for Language and Speech Processing
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+6. ONNX, ort, and Microsoft ONNX Runtime (Optional `scorer` Feature)
+========================================================================
+
+- ONNX (Open Neural Network Exchange, opset 18 serialization format)
+  https://github.com/onnx/onnx — Apache License, Version 2.0
+- ort (Rust ONNX Runtime bindings)
+  https://github.com/pykeio/ort — MIT OR Apache-2.0
+- Microsoft ONNX Runtime
+  Copyright (c) Microsoft Corporation
+  https://github.com/microsoft/onnxruntime — MIT License
+
+========================================================================
+7. HuggingFace tokenizers (Optional `scorer` Feature — Apache-2.0)
+========================================================================
+
+HuggingFace tokenizers
+Copyright (c) 2019-2026 HuggingFace Inc.
+Licensed under the Apache License, Version 2.0.
+https://github.com/huggingface/tokenizers
+
+========================================================================
+8. mime-db v1.54.0 (Compiled English Grammar Input — MIT)
+========================================================================
+
+The compiled English grammar incorporates file-extension lists derived from
+`mime-db` v1.54.0 (https://github.com/jshttp/mime-db).
+
+(The MIT License)
+
+Copyright (c) 2014 Jonathan Ong <me@jongleberry.com>
+Copyright (c) 2015-2022 Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+========================================================================
+9. Google libaddressinput (Compiled English Grammar Input — Apache-2.0)
+========================================================================
+
+The compiled English grammar incorporates UK outward postcode area codes
+derived from Google libaddressinput (commit
+`5ef3a927bdd6002bf25c5c09029347bebf57a57b`).
+
+Copyright (C) 2013-2026 Google LLC
+Licensed under the Apache License, Version 2.0.
+https://github.com/google/libaddressinput
+
+========================================================================
+10. Additional Data, Standards & Library Attributions
+========================================================================
+
+- rust_iso639: Licensed under the Apache License, Version 2.0.
+- Compiled English grammar tables also incorporate standard English
+  orthographic, postal, addressing, unit, and identifier conventions
+  referenced from:
+  - U.S. Postal Service Publication 28 (Postal Addressing Standards,
+    Appendices C1 and C2, Section 281)
+  - U.S. Government Publishing Office (GPO) Style Manual (2016)
+    (Public Domain, 17 U.S.C. § 105)
+  - U.S. federal and state agency and statutory identifier conventions
+    (FMCSA, IRS, SSA, CMS, FDA, DEA, NHTSA, OMB, NIST, FAA, Texas
+    Occupations Code)
+  - International technical standards and naming registries (ISO 4217,
+    ISO 3166-2, ISO 6166, GS1, IEEE 802.11, ETSI TS 123 003, GLEIF,
+    ICO 1984, Canada Post)
+  - Universal Dependencies UD_English-EWT r2.15
+    (https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.15,
+    Stanford University, CC BY-SA 4.0) — referenced for frequency-selected
+    English closed-class and short-word lists
+  - Wikipedia (https://en.wikipedia.org, CC BY-SA 4.0) and Wiktionary
+    (https://en.wiktionary.org, CC BY-SA 4.0) — referenced for factual
+    English abbreviations and formatting conventions

@@ -1,0 +1,23 @@
+[package]
+name = "night-heron-quark"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Wire format, symbol tables, and notation for Night Heron text normalization."
+readme = "README.md"
+documentation = "https://docs.rs/night-heron-quark"
+keywords = ["tts", "text-normalization", "nlp", "fst", "speech"]
+categories = ["text-processing", "algorithms"]
+include = ["LICENSE", "NOTICE", "README.md", "src/**/*", "testdata/**"]
+
+[lib]
+name = "night_heron_quark"
+path = "src/lib.rs"
+
+[dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

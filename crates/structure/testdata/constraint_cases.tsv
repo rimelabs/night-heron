@@ -1,0 +1,446 @@
+# Structures for the constraint checker test, tab-separated:
+# kind<TAB>code<TAB>structure<TAB>note
+#
+# kind `valid`: the checker accepts it; it also seeds the generated
+#   mutations and donates field values to them.
+# kind `breaks`: the checker reports `code` on it, perhaps among others.
+# kind `breaks_only`: the checker reports `code` and no other, so no
+#   neighbouring rule masks it.
+#
+# ---------------------------------------------------------------- valid
+valid		<Quantity> @integer 48 </>	
+valid		<Quantity> @sign negative @integer 4 @decimal_tail 25 </>	
+valid		<Quantity> @integer 1 @numerator 1 @denominator 2 </>	
+valid		<Quantity> @integer 10 @power 3 </>	
+valid		<Quantity> @integer 10 @power -14 </>	10−14, ten to the minus fourteen
+valid		<Quantity> @integer 4 @decimal_tail 2 @magnitude 6 @magnitude_written M @unit curr-usd @unit_written $ </>	
+valid		<Quantity> @integer 50 @unit curr-usd @denomination minor @unit_written ¢ </>	
+valid		<Quantity> @integer 250 @unit milligram @per_unit milliliter @unit_written mg/mL @unit_denominator_amount 5 </>	
+valid		<Quantity> @integer 6 @per_unit day @unit_written /day </>	
+valid		<Quantity> @integer 100 @approximation at_least @approximation_written ≥ </>	
+valid		<Quantity> @part <Quantity> @integer 2 @unit hour @unit_written h </> @part <Quantity> @integer 45 @unit minute @unit_written m </> </>	
+valid		<Quantity> @part <Quantity> @integer 5 @unit foot @unit_written ' </> @part <Quantity> @integer 4 @unit inch </> </>	
+valid		<Quantity> @integer 5 @unit percent @unit_written \% </>	
+valid		<Quantity> @integer 5 @unit part-per-1e6 @unit_written ppm </>	
+valid		<Quantity> @integer 5 @unit kilowatt-hour @per_unit curr-usd @unit_written kWh/$ </>	
+valid		<Quantity> @integer 0 @decimal_tail 5 </>	
+valid		<Quantity> @integer 5 @unit curr-aud @unit_written $ </>	$ writes the Australian dollar as an alternative
+valid		<Quantity> @integer 5 @unit curr-usd @unit_written bucks </>	a written form the locale does not list writes any unit
+valid		<Quantity> @integer 40 @unit curr-usd @per_unit xxx-person @unit_written $/person </>	a currency over a person
+valid		<Quantity> @integer 5 @unit percent @per_unit year @unit_written \%/yr </>	a ratio unit over a unit is a rate
+valid		<Quantity> @integer 2 @unit square-xxx-angstrom @unit_written Å² </>	a listed private-use unit squared
+valid		<Quantity> @part <Quantity> @integer 1 @unit meter @unit_written m </> @part <Quantity> @integer 80 @unit centimeter @unit_written cm </> </>	CLDR's mixed meter and centimeter
+valid		<Quantity> @part <Quantity> @integer 3 @unit day @unit_written d </> @part <Quantity> @integer 20 @unit minute @unit_written min </> </>	a chain skips the hour
+valid		<Interval> @from <Quantity> @integer 500 @unit meter @unit_written m </> @to <Quantity> @integer 2 @unit kilometer @unit_written km </> </>	endpoints in two units of one quantity
+valid		<DistributivePair> @role dimensions @part <Quantity> @integer 2 @unit meter @unit_written m </> @part <Quantity> @integer 30 @unit centimeter @unit_written cm </> </>	dimensions in two units of one quantity
+valid		<Identifier> @scheme telephone @separator paren @segment 412 @separator space @segment 553 @separator hyphen @segment 7833 </>	
+valid		<Identifier> @scheme telephone @country_code 1 @separator hyphen @segment 412 @separator hyphen @segment 553 @separator hyphen @segment 7833 @extension 22 </>	
+valid		<Identifier> @scheme telephone @country_code 44 @separator none @segment 2079460000 </>	
+valid		<Identifier> @scheme postal @separator none @segment 02139 @postal_country US </>	
+valid		<Identifier> @scheme electronic @electronic_kind email @username info @host hotelparkside @host com </>	
+valid		<Identifier> @scheme electronic @electronic_kind url @protocol https:// @host pod @host fm @port 8080 @path /214 @query a=1 @fragment top </>	
+valid		<Identifier> @scheme electronic @electronic_kind handle @username user </>	
+valid		<Identifier> @scheme electronic @electronic_kind domain @host n,y,times @host com </>	a host label split at its word breaks
+valid		<Identifier> @scheme electronic @electronic_kind email @username peter,the,bunny @host example @host com </>	a username split at its word breaks
+valid		<Identifier> @scheme unknown @separator hash @segment Throwback,Thursday </>	a segment split at its word breaks
+valid		<Identifier> @scheme unknown @separator none @segment a\\,b </>	a written comma, escaped: one piece
+valid		<TemporalName> @written_order dmy @weekday friday @day 15 @month 3 @year 2021 </>	
+valid		<TemporalName> @written_order month_word_day @month 5 @day 21 @day_suffix_written st </>	
+valid		<TemporalName> @written_order md @month 2 @day 29 </>	
+valid		<TemporalName> @year 1066 @era A.D. </>	
+valid		<TemporalName> @named_era reiwa @named_era_written 令和 @year 7 </>	
+valid		<TemporalName> @decade 1920 @part_of_period mid </>	
+valid		<TemporalName> @century 19 </>	
+valid		<TemporalName> @year 2023 @season_second_year 24 </>	
+valid		<TemporalName> @year 1476 @season_second_year 77 @role alternative </>	a year and the next it may be instead
+valid		<TemporalName> @hour 9 @minute 05 @second 30 @meridiem am @zone UTC </>	
+valid		<TemporalName> @hour 18 @minute 15 @utc_offset +00:00 </>	
+valid		<TemporalName> @hour 12 @named_time noon </>	
+valid		<TemporalName> @hour 9 @day_part morning </>	
+valid		<TemporalName> @fiscal_period q1 @year 2025 </>	
+valid		<SequencePosition> @value 3 @construction plain @written_form arabic_suffixed @suffix_written rd </>	
+valid		<HeadedNumber> @head_position before @head <Text> @words Louis </> @number <SequencePosition> @value 14 @construction regnal @written_form roman </> </>	
+valid		<HeadedNumber> @head_position before @head <Text> @words Flights </> @number <Identifier> @scheme transit @separator none @segment 208 </> @coordinator <Text> @words and </> @number <Identifier> @scheme transit @separator none @segment 471 </> </>	
+valid		<IndexVector> @scheme version @separator dot @component 3 @component 12 </>	
+valid		<IndexVector> @scheme network_address @separator dot @component 192 @component 168 @component 1 @component 1 </>	
+valid		<IndexVector> @scheme chapter_verse @separator colon @component 3 @component 16 </>	
+valid		<DistributivePair> @role score @part <Quantity> @integer 12 </> @part <Quantity> @integer 4 </> </>	
+valid		<DistributivePair> @role vitals @part <Quantity> @integer 120 </> @part <Quantity> @integer 80 </> </>	
+valid		<DistributivePair> @role vitals @part <Quantity> @integer 12 </> @part <Quantity> @integer 8 </> </>	vitals in centimetres of mercury: 12/8, as Arabic and Romanian write it
+valid		<DistributivePair> @role dimensions @part <Quantity> @integer 24 </> @part <Quantity> @integer 20 </> @part <Quantity> @integer 6 </> @unit centimeter @unit_written cm </>	
+valid		<DistributivePair> @role split @part <Quantity> @integer 70 </> @part <Quantity> @integer 20 </> @part <Quantity> @integer 10 </> </>	
+valid		<DistributivePair> @role out_of @part <Quantity> @integer 3 </> @part <Quantity> @integer 10 </> </>	
+valid		<DistributivePair> @role odds @part <Quantity> @integer 5 </> @part <Quantity> @integer 1 </> </>	
+valid		<Interval> @from <Quantity> @integer 12 </> @to <Quantity> @integer 15 </> @unit minute @unit_written minute </>	
+valid		<Interval> @from <Quantity> @integer 50 </> @to <Quantity> @integer 60 </> @unit curr-usd @unit_written $ @magnitude 6 @magnitude_written M </>	
+valid		<Interval> @from <TemporalName> @year 2023 </> @to <TemporalName> @year 24 </> @end_abbreviated true </>	
+valid		<Interval> @from <TemporalName> @fiscal_period q1 </> @to <TemporalName> @fiscal_period q3 </> </>	
+valid		<Interval> @from <Quantity> @integer 5 </> @to <Quantity> @integer 10 </> @approximation approximately @approximation_written \~ </>	
+valid		<Interval> @from <Quantity> @integer 14 </> @to <Quantity> @integer 34 </> @intro between </>	
+valid		<Interval> @from <IndexVector> @scheme chapter_verse @separator colon @component 12 @component 1 </> @to <IndexVector> @scheme chapter_verse @separator colon @component 2 </> @end_abbreviated true </>	
+valid		<Text> @words Main </>	
+valid		<Text> @written St @expansion street @expansion_class abbreviation </>	
+valid		<Text> @spelled U @spelled S @spelled C </>	
+valid		<Text> @symbol = @reading equals </>	
+valid		<Text> @symbol . </>	
+valid		<Address> @house_number <Identifier> @scheme unknown @separator none @segment 32 </> @street <Street> @direction <Text> @written E @expansion east @expansion_class abbreviation </> @name <SequencePosition> @value 6 @construction plain @written_form arabic_suffixed @suffix_written th </> @kind <Text> @written St @expansion street @expansion_class abbreviation </> </> @unit <HeadedNumber> @head_position before @head <Text> @words Apt </> @number <Identifier> @scheme room @separator none @segment 4B </> </> @locality <Text> @words Cambridge </> @region <Text> @written MA @expansion massachusetts @expansion_class whitelist </> @postal_code <Identifier> @scheme postal @separator none @segment 02139 </> @country <Text> @words USA </> </>	
+valid		<Citation> @volume <Quantity> @integer 42 </> @source <Text> @spelled U.S.C. </> @section_marker <Text> @symbol § @reading section </> @section <Identifier> @scheme unknown @separator none @segment 1983 </> </>	
+valid		<TitledName> @title <Text> @written Dr. @expansion doctor @expansion_class abbreviation </> @name <Text> @words Whitcomb </> </>	
+valid		<Expression> @element <Quantity> @integer 3 </> @element <Text> @symbol + @reading plus </> @element <Quantity> @integer 5 </> </>	
+valid		<Sequence> @item <Quantity> @integer 4 </> @item <Text> @symbol / @reading slash </> @item <Quantity> @integer 3 </> </>	
+valid		<Quantity> @integer 5 @proclitic ב @proclitic_function in </>	
+valid		<Quantity> @integer 747 @suffix s @suffix_function plural </>	
+valid		<Quantity> @integer 1991 @enclitic ን @enclitic_function and </>	enclitic and: Tigrinya 1991ን 1993ን
+valid		<Quantity> @integer 2024 @enclitic ul @enclitic_function definite </>	enclitic definite: the Romanian article in 2024-ul
+valid		<Quantity> @integer 2 @enclitic lu @enclitic_function and </>	enclitic and: Greenlandic 2-lu "and two"
+valid		<Quantity> @integer 60 @suffix inngorpoq @suffix_function derivation </>	suffix derivation: Greenlandic 60-inngorpoq "turns sixty"
+valid		<Quantity> @integer 20 @suffix ዶ @suffix_function particle </>	suffix particle: a question particle, Tigrinya 20ዶ
+valid		<Identifier> @scheme id_number @separator none @segment 1850315123456 </>	scheme id_number: the Romanian CNP
+valid		<Identifier> @scheme model @separator none @segment 747 </>	scheme model: the 747
+valid		<TemporalName> @hour 12 @day_part daytime </>	day_part daytime: Korean 낮 12시
+valid		<Quantity> @integer 0 </>	
+valid		<Quantity> @unit curr-usd @unit_written USD @integer 4 @decimal_tail 20 </>	
+valid		<Quantity> @sign negative @integer 5 </>	
+valid		<Quantity> @numerator 4 @denominator 20 </>	
+valid		<Quantity> @integer 4 @decimal_tail 2 @magnitude 6 @magnitude_written M @unit curr-usd @unit_written USD </>	
+valid		<Quantity> @part <Quantity> @integer 2 @unit hour @unit_written hour </> @part <Quantity> @integer 45 @unit minute @unit_written minute </> </>	
+valid		<Identifier> @scheme telephone @country_code 1 @separator hyphen @segment 412 @separator hyphen @segment 553 @separator hyphen @segment 7833 </>	
+valid		<Identifier> @scheme unknown @separator none @segment 0147 </>	
+valid		<Identifier> @scheme electronic @electronic_kind domain @host garmin @host com </>	
+valid		<Identifier> @scheme electronic @electronic_kind url @host pod @host fm @path /214 </>	
+valid		<Identifier> @scheme electronic @electronic_kind url @protocol http @host 192 @host 168 @host 1 @host 1 @path /admin </>	an IPv4 host after a protocol
+valid		<Identifier> @scheme electronic @electronic_kind url @protocol http @host localhost @port 8080 </>	one label after a protocol
+valid		<Identifier> @scheme electronic @electronic_kind file @host data @host 7z </>	a file's extension led by a digit
+valid		<TemporalName> @written_order md @month 4 @day 20 </>	
+valid		<TemporalName> @written_order month_word_day_year @month 4 @day 21 @day_suffix_written st @year 2026 </>	
+valid		<TemporalName> @written_order day_month_word_year @day 22 @day_suffix_written ND @month 4 @year 2026 </>	
+valid		<TemporalName> @written_order md @month 4 @day 13 @day_suffix_written th </>	
+valid		<TemporalName> @written_order md @month 4 @day 23 @day_suffix_written rd </>	
+valid		<TemporalName> @day 4 @day_suffix_written th </>	
+valid		<DistributivePair> @role win_loss_record @part <Quantity> @integer 12 </> @part <Quantity> @integer 4 </> @part <Quantity> @integer 1 </> </>	
+valid		<TemporalName> @written_order mdy @month 4 @day 20 @year 2026 </>	
+valid		<TemporalName> @written_order ym @year 2024 @month 3 </>	written order ym: a numeric year before its month (2024-03, 2024年3月)
+valid		<Quantity> @integer 3 @magnitude 16 @magnitude_written 경 </>	magnitude 16: Korean 경
+valid		<TemporalName> @hour 9 @minute 05 @meridiem am </>	
+valid		<DistributivePair> @role out_of @part <Quantity> @integer 4 </> @part <Quantity> @integer 20 </> </>	
+valid		<Interval> @from <TemporalName> @year 1968 </> @to <TemporalName> @year 1969 </> @end_abbreviated true </>	
+valid		<Interval> @from <Quantity> @integer 112 </> @to <Quantity> @integer 15 </> @end_abbreviated true </>	
+valid		<Interval> @from <Quantity> @integer 112 </> @to <Quantity> @integer 915 </> </>	
+valid		<Interval> @from <Quantity> @integer 1 @numerator 1 @denominator 2 </> @to <Quantity> @integer 2 </> @unit hour @unit_written hour </>	
+valid		<Quantity> @integer 6 @decimal_tail 4 @unit liter @per_unit kilometer @unit_written L/km @unit_denominator_amount 100 </>	
+valid		<Address> @locality <Text> @words New </> @locality <Text> @words Orleans </> @region <Text> @words Louisiana </> @postal_code <Identifier> @scheme postal @separator none @segment 70130 </> </>	
+valid		<HeadedNumber> @head_position before @head <Text> @words Flight </> @number <Identifier> @scheme transit @separator none @segment 482 </> </>	
+valid		<TitledName> @title <Text> @written Dr. @expansion Doctor @expansion_class abbreviation </> @name <Text> @words Whitcomb </> </>	
+valid		<Sequence> @item <Text> @words Flight </> @item <Quantity> @integer 482 </> </>	
+valid		<Quantity> @integer 5 @unit percent @per_unit year @unit_written percent/year </>	
+valid		<Quantity> @integer 5 @unit curr-usd @denomination minor @per_unit kilowatt-hour @unit_written ¢/kWh </>	
+valid		<Quantity> @integer 5 @unit permyriad @unit_written bp </>	
+valid		<Quantity> @part <Quantity> @integer 40 @unit degree @unit_written ° </> @part <Quantity> @integer 26 @unit arc-minute @unit_written ′ </> </>	
+valid		<Identifier> @scheme telephone @separator none @segment 2024 @separator hyphen @segment 01 @separator hyphen @segment 15 </>	
+valid		<Quantity> @integer 90 @unit kilometer @per_unit hour @unit_written km/h </>	
+valid		<Quantity> @integer 250 @per_unit milliliter @unit_written /mL @unit_denominator_amount 5 </>	
+valid		<Address> @locality <Text> @words New </> @locality <Text> @words Orleans </> @region <Text> @words Louisiana </> </>	
+valid		<Quantity> @integer 5 @unit microgram @per_unit kilogram @per_unit minute @unit_written mcg/kg/min </>	
+valid		<Quantity> @integer 90 @unit curr-usd @per_unit night @unit_written $/night </>	
+valid		<Quantity> @integer 40 @unit curr-usd @per_unit xxx-person @unit_written $/person </>	
+valid		<Quantity> @integer 12 @unit curr-usd @denomination minor @per_unit kilowatt-hour @unit_written ¢/kWh </>	
+valid		<Quantity> @integer 3 @unit xxx-times @unit_written x </>	
+valid		<TemporalName> @year 18446744073709551615 @season_second_year 18446744073709551616 </>	years past 64 bits compare digit by digit
+valid		<TemporalName> @written_order dmy @day 29 @month 2 @year 4294967296 </>	a leap year past 32 bits
+valid		<Quantity> @part <Quantity> @integer 7 @unit pound @unit_written lb </> @part <Quantity> @integer 4 @unit ounce @unit_written oz </> </>	pounds and ounces, a chain family
+valid		<Interval> @from <Quantity> @integer 9007199254740992 </> @to <Quantity> @integer 9007199254740993 </> </>	adjacent values a float cannot tell apart
+valid		<Interval> @from <Quantity> @part <Quantity> @integer 2 @unit hour @unit_written h </> @part <Quantity> @integer 30 @unit minute @unit_written m </> </> @to <Quantity> @part <Quantity> @integer 3 @unit hour @unit_written h </> @part <Quantity> @integer 10 @unit minute @unit_written m </> </> </>	chain endpoints have no value of their own to order
+valid		<Interval> @from <TemporalName> @fiscal_period q1 @year 2023 </> @to <TemporalName> @fiscal_period q3 @year 02023 </> </>	one year, written with a leading zero
+valid		<Interval> @from <Foo> </> @to <Foo> </> </>	endpoints of one type the schema does not know
+valid		<SequencePosition> @value 22 @construction plain @written_form arabic_suffixed @suffix_written ND </>	a licensed suffix in capitals
+#
+# --------------------------------------------------------- value rules
+breaks	DIGITS	<Quantity> @integer 1x </>	
+breaks	DIGITS	<Quantity> @integer -10 @power 3 </>	only a power takes a sign
+breaks	DIGITS	<TemporalName> @year 19a4 </>	
+breaks	DIGITS	<Identifier> @scheme telephone @country_code +1 @separator none @segment 555 </>	
+breaks	N3	<Quantity> @numerator 4 @denominator 0 </>	
+breaks	N3	<Quantity> @numerator 4 @denominator 00 </>	
+breaks	N9	<TemporalName> @written_order md @month 4 @day 11 @day_suffix_written st </>	
+breaks	N9	<TemporalName> @written_order md @month 4 @day 3 @day_suffix_written xx </>	
+breaks	N9	<TemporalName> @written_order md @month 4 @day 22 @day_suffix_written ST </>	
+breaks_only	N10	<Quantity> @integer 250 @unit milligram @per_unit milliliter @unit_written mg/mL @unit_denominator_amount 05 </>	
+breaks_only	N10	<Quantity> @integer 250 @unit milligram @per_unit milliliter @unit_written mg/mL @unit_denominator_amount 0 </>	
+breaks	T4	<TemporalName> @hour 25 </>	
+breaks	T4	<TemporalName> @hour 1 @minute 60 </>	
+breaks	T4	<TemporalName> @hour 1 @minute 5 @second 75 </>	
+breaks	T4	<TemporalName> @hour 13 @meridiem pm </>	
+breaks	T4	<TemporalName> @hour 0 @meridiem am </>	
+breaks	T6	<TemporalName> @decade 1925 </>	
+breaks	S1	<SequencePosition> @value 0 @construction plain @written_form arabic_bare </>	
+breaks	S2	<SequencePosition> @value 4000 @construction plain @written_form roman </>	
+breaks	V2	<IndexVector> @scheme version @separator dot @component 3 @component 12345 </>	
+breaks	V3	<IndexVector> @scheme network_address @separator dot @component 300 @component 1 @component 1 @component 1 </>	
+breaks	V3	<IndexVector> @scheme network_address @separator dot @component 10 @component 1 @component a @component 1 </>	
+breaks	V4	<IndexVector> @scheme chapter_verse @separator dot @component 3 @component 16 </>	
+breaks	V4	<IndexVector> @scheme chapter_verse @separator colon @component 3 @component b </>	
+breaks	I1	<Identifier> @scheme unknown @separator none @segment 4 @separator hyphen @segment </>	
+#
+# ---------------------------------------------------------------- units
+breaks	N8	<Quantity> @integer 4 @unit inch </>	
+breaks_only	N8	<Quantity> @integer 5 @per_unit hour </>	
+breaks	N8	<Quantity> @integer 4 @unit_written km </>	
+breaks	N8	<Interval> @from <Quantity> @integer 5 </> @to <Quantity> @integer 6 </> @unit meter </>	
+breaks_only	N12	<Quantity> @integer 5 @unit meter @denomination minor @unit_written m </>	
+breaks_only	N12	<Quantity> @integer 5 @denomination minor </>	
+breaks	N12	<Interval> @from <Quantity> @integer 5 </> @to <Quantity> @integer 6 </> @unit meter @denomination minor @unit_written m </>	
+breaks	Q2	<Quantity> @integer 5 @unit percent-meter @unit_written pct·m </>	
+breaks	Q2	<Quantity> @integer 5 @unit curr-usd-percent @unit_written USD·pct </>	
+breaks	Q2	<Quantity> @integer 5 @unit xxx-word-permille @per_unit minute @unit_written ‰wpm </>	
+breaks	Q3	<Quantity> @integer 5 @unit curr-usd @per_unit curr-eur @unit_written USD/EUR </>	
+breaks	Q3	<Quantity> @integer 5 @unit square-curr-usd @per_unit curr-eur @unit_written USD²/EUR </>	
+breaks_only	Q3	<Quantity> @integer 5 @unit curr-usd @per_unit kilogram @per_unit curr-eur @unit_written $/kg/€ </>	
+breaks	Q3	<DistributivePair> @role score @part <Quantity> @integer 1 </> @part <Quantity> @integer 2 </> @unit curr-usd @per_unit curr-usd @unit_written $/$ </>	
+breaks	N1	<Quantity> </>	
+breaks	N1	<Quantity> @numerator 1 </>	
+breaks	N2	<Quantity> @integer 2 @decimal_tail 5 @numerator 1 @denominator 2 </>	
+breaks	N4	<Quantity> @integer 10 @power 2 @decimal_tail 5 </>	
+breaks	N5	<Quantity> @integer 4 @magnitude 6 </>	
+breaks	N7	<Quantity> @integer 4 @approximation at_least </>	
+breaks	N7	<Quantity> @integer 4 @approximation_written + </>	
+breaks	Q3	<Quantity> @integer 5 @unit curr-usd @per_unit curr-usd @unit_written USD/USD </>	
+breaks_only	N12	<Quantity> @integer 5 @unit curr-jpy @denomination minor @unit_written sen </>	the yen has no minor unit
+breaks_only	N12	<Quantity> @integer 5 @unit curr-jpy-meter @denomination minor @unit_written sen/m </>	a minor-unit amount is money, never a compound with a currency in it
+breaks_only	N12	<Quantity> @integer 5 @unit curr-usd-meter @denomination minor @unit_written ¢m </>	a compound of a currency with a minor unit is still not money
+breaks_only	N12	<Quantity> @integer 5 @unit square-curr-usd @denomination minor @unit_written ¢² </>	a squared currency is not money
+valid		<Quantity> @integer 50 @unit curr-usd @per_unit night @denomination minor @unit_written ¢/night </>	cents per night: the unit is one currency
+valid		<Quantity> @integer 50 @unit curr-cop @denomination minor @unit_written centavos </>	ISO 4217 gives the Colombian peso two minor digits, though CLDR records the centavo as unused
+valid		<Quantity> @integer 50 @unit curr-huf @denomination minor @unit_written fillér </>	ISO 4217 gives the forint two minor digits, though CLDR records the fillér as unused
+breaks_only	U1	<Quantity> @integer 5 @unit kilo-flurb @unit_written kf </>	CLDR has no flurb
+breaks_only	U1	<Quantity> @integer 5 @unit curr-zzz @unit_written ZZZ </>	CLDR knows no ZZZ
+breaks_only	U1	<Quantity> @integer 5 @unit xxx-flurb @unit_written 本 </>	an unlisted private-use unit
+breaks_only	U1	<Quantity> @integer 5 @unit meter @per_unit flurb @unit_written m/fl </>	a per_unit CLDR lacks
+breaks_only	U2	<Quantity> @integer 5 @unit curr-eur @unit_written $ </>	$ never writes the euro
+breaks_only	U2	<Quantity> @integer 5 @unit pound @unit_written kg </>	kg never writes a pound
+breaks_only	U2	<Quantity> @integer 5 @per_unit night @unit_written /day </>	/day writes a day
+breaks_only	U2	<Quantity> @integer 5 @unit square-meter @unit_written sqft </>	sq ft, its space removed, writes a square foot
+breaks	N8	<Quantity> @part <Quantity> @integer 5 @unit foot @unit_written ' </> @part <Quantity> @integer 4 @unit_written \x22 </> </>	
+breaks_only	N10	<Quantity> @integer 5 @unit_denominator_amount 5 </>	
+breaks_only	N10	<Quantity> @integer 5 @unit meter @unit_written m @unit_denominator_amount 5 </>	
+#
+# --------------------------------------------------------------- chains
+breaks	Q1	<Quantity> @part <Quantity> @integer 26 @unit arc-minute @unit_written ′ </> @part <Quantity> @integer 40 @unit degree @unit_written ° </> </>	
+breaks	Q1	<Quantity> @part <Quantity> @integer 2 @unit minute @unit_written minute </> @part <Quantity> @integer 3 @unit hour @unit_written hour </> </>	
+breaks	Q1	<Quantity> @part <Quantity> @integer 2 @unit hour @unit_written h </> @part <Quantity> @integer 3 @unit inch @unit_written in </> </>	
+breaks	Q1	<Quantity> @part <Quantity> @integer 2 @decimal_tail 5 @unit hour @unit_written h </> @part <Quantity> @integer 3 @unit minute @unit_written m </> </>	
+breaks	Q1	<Quantity> @part <Quantity> @decimal_tail 5 @unit hour @unit_written h </> @part <Quantity> @integer 3 @unit minute @unit_written m </> </>	
+breaks	Q1	<Quantity> @part <Quantity> @integer 2 @unit hour @unit_written h </> @part <Quantity> @integer 3 @unit_written m </> </>	
+breaks	Q1	<Quantity> @part <Quantity> @integer 2 @unit curr-usd-meter @unit_written $m </> @part <Quantity> @integer 3 @unit minute @unit_written m </> </>	
+breaks	Q1	<Quantity> @part <Quantity> @integer 2 @unit hour @unit_written hour </> </>	
+breaks	Q1	<Quantity> @integer 1 @part <Quantity> @integer 2 @unit hour @unit_written hour </> @part <Quantity> @integer 3 @unit minute @unit_written minute </> </>	
+breaks_only	Q1	<Quantity> @part <Quantity> @integer 5 @unit hour @unit_written h @magnitude 6 @magnitude_written M </> @part <Quantity> @integer 30 @unit minute @unit_written m </> </>	a magnitude on a link
+breaks_only	Q1	<Quantity> @part <Quantity> @integer 5 @unit hour @unit_written h </> @part <Quantity> @integer 30 @unit kilogram @unit_written kg </> </>	units of two chain families
+breaks_only	Q1	<Quantity> @part <Quantity> @integer 5 @unit curr-usd @unit_written $ </> @part <Quantity> @integer 30 @unit minute @unit_written m </> </>	a currency link
+breaks_only	Q1	<Quantity> @part <Quantity> @integer 5 @unit hour @unit_written h </> @part <Quantity> @integer 30 @unit xxx-person @unit_written people </> </>	a private-use link
+breaks_only	Q1	<Quantity> @part <Quantity> @integer 5 @unit kilometer @unit_written km </> @part <Quantity> @integer 300 @unit foot @unit_written ft </> </>	a chain across systems
+breaks	Q4	<Quantity> @part <Quantity> @integer 2 @unit hour @unit_written hour </> @part <Quantity> @integer 3 @unit minute @unit_written minute </> @approximation approximately @approximation_written \~ </>	
+breaks	Q4	<Quantity> @part <Quantity> @integer 2 @unit hour @unit_written hour </> @part <Quantity> @integer 3 @unit minute @unit_written minute </> @approximation approximately </>	
+#
+# ----------------------------------------------------------- Identifier
+breaks	I1	<Identifier> @scheme unknown @separator hyphen @segment 4 </>	
+breaks	I1	<Identifier> @scheme unknown @separator none @segment 4 @separator hyphen </>	
+breaks	I1	<Identifier> @scheme unknown </>	
+breaks_only	I1	<Identifier> @scheme electronic @electronic_kind handle </>	
+breaks	I2	<Identifier> @scheme telephone @separator none @segment 9876543210987654321 </>	
+breaks	I2	<Identifier> @scheme telephone @separator none @segment 987654321 @separator hyphen @segment 987654321 </>	
+breaks	I3	<Identifier> @scheme electronic @electronic_kind url @separator none @segment x @host 31 @host 12 </>	
+breaks_only	I3	<Identifier> @scheme electronic @electronic_kind domain @host 192 @host 168 @host 1 @host 1 </>	a bare host's top-level domain starts with a letter
+breaks	I3	<Identifier> @scheme electronic @electronic_kind email @separator none @segment x @host example @host com </>	
+breaks	I3	<Identifier> @scheme unknown @electronic_kind url @separator none @segment x </>	
+breaks_only	I4	<Identifier> @scheme electronic @electronic_kind domain @host n,,y @host com </>	an empty piece between two breaks
+breaks_only	I4	<Identifier> @scheme electronic @electronic_kind email @username ,peter @host example @host com </>	a break before the first piece
+breaks_only	I4	<Identifier> @scheme unknown @separator hash @segment Throwback, </>	a break after the last piece
+breaks_only	I4	<Identifier> @scheme unknown @separator none @segment ab\\ </>	an unfinished escape
+breaks	I3	<Identifier> @scheme electronic @separator none @segment x </>	
+breaks	I3	<Identifier> @scheme electronic @electronic_kind domain @username x </>	
+#
+# --------------------------------------------------------- TemporalName
+breaks	T1	<TemporalName> @written_order md </>	
+breaks	T2	<TemporalName> @part_of_period early </>	
+breaks	T2	<TemporalName> @season_second_year 24 </>	
+breaks	T3	<TemporalName> @written_order md @month 2 @day 30 </>	
+breaks	T3	<TemporalName> @written_order md @month 4 @day 0 </>	
+breaks	T3	<TemporalName> @written_order dm @day 32 @month 1 </>	
+breaks	T3	<TemporalName> @written_order dmy @day 29 @month 2 @year 2023 </>	
+breaks_only	T3	<TemporalName> @written_order dmy @day 29 @month 2 @year 4294967297 </>	not a leap year, past 32 bits
+breaks	T5	<TemporalName> @named_era reiwa @named_era_written 令和 </>	
+breaks	T5	<TemporalName> @century 19 @era A.D. </>	
+breaks	T7	<TemporalName> @year 2023 @season_second_year 25 </>	
+breaks	T7	<TemporalName> @year 1999 @season_second_year 2001 </>	
+breaks	T7	<TemporalName> @year 1476 @role alternative </>	a year pair's role without its second year
+breaks_only	T7	<TemporalName> @year 99999999999999999999 @season_second_year 5 </>	a year past 64 bits
+breaks_only	T7	<TemporalName> @year 18446744073709551615 @season_second_year 0 </>	the largest 64-bit year plus one is not 0
+breaks	B23	<TemporalName> @month 4 @day 20 </>	
+breaks	B23	<TemporalName> @written_order md @month 4 </>	
+breaks	B23	<TemporalName> @written_order md @month 4 @day 20 @year 2026 </>	
+breaks	B23	<TemporalName> @written_order my @month 4 @day 20 </>	
+breaks	B23	<TemporalName> @written_order ym @year 2024 @month 3 @day 5 </>	
+breaks	N9	<TemporalName> @written_order md @month 4 @day 21 @day_suffix_written nd </>	
+breaks_only	N9	<TemporalName> @month 5 @day_suffix_written st </>	a licensed day suffix without a day
+#
+# ----------------------------------------------------- SequencePosition
+breaks	S3	<SequencePosition> @value 14 @construction regnal @written_form roman </>	
+breaks	S3	<Sequence> @item <Text> @words Louis </> @item <SequencePosition> @value 14 @construction regnal @written_form roman </> </>	
+breaks	S4	<SequencePosition> @value 11 @construction plain @written_form arabic_suffixed @suffix_written st </>	
+breaks	S4	<SequencePosition> @value 22 @construction plain @written_form arabic_suffixed @suffix_written th </>	
+breaks_only	S4	<SequencePosition> @value 2 @construction plain @written_form arabic_suffixed @suffix_written xx </>	a suffix the locale does not license
+#
+# ---------------------------------------------------------- IndexVector
+breaks	V1	<IndexVector> @scheme version @separator dot @component 3 </>	
+#
+# ----------------------------------------------------- DistributivePair
+breaks	P1	<DistributivePair> @role vitals @part <Quantity> @integer 1 </> </>	
+breaks	P1	<DistributivePair> @role vitals @part <Quantity> @integer 120 </> @part <Quantity> @integer 80 </> @part <Quantity> @integer 60 </> </>	
+breaks	P1	<DistributivePair> @role win_loss_record @part <Quantity> @integer 12 </> @part <Quantity> @integer 4 </> @part <Quantity> @integer 1 </> @part <Quantity> @integer 2 </> </>	
+valid		<DistributivePair> @role ratio @part <Quantity> @integer 2 </> @part <Quantity> @integer 1 </> @part <Quantity> @integer 1 </> @part <Quantity> @integer 1 </> </>	a ratio takes as many parts as it mixes ingredients
+breaks	X1	<DistributivePair> @role vitals @part <Quantity> @integer 120 </> @part <Text> @words x </> </>	
+breaks	P2	<DistributivePair> @role score @part <Quantity> @integer 1 @unit meter @unit_written meter </> @part <Quantity> @integer 2 </> </>	
+breaks	P2	<DistributivePair> @role out_of @part <Quantity> @integer 5 @unit meter @unit_written m </> @part <Quantity> @integer 7 @unit meter @per_unit second @unit_written m/s </> </>	one unit, two unit groups
+breaks_only	P2	<DistributivePair> @role out_of @part <Quantity> @integer 5 @unit kilometer @per_unit hour @unit_written km/h </> @part <Quantity> @integer 7 @unit kilometer @per_unit minute @unit_written km/min </> </>	one quantity, two unit groups
+breaks	P3	<DistributivePair> @role out_of @part <Quantity> @integer 12 </> @part <Quantity> @integer 4 </> </>	
+breaks	P3	<DistributivePair> @role attempt_line @part <Quantity> @integer 9 </> @part <Quantity> @integer 7 </> </>	
+breaks	P4	<DistributivePair> @role split @part <Quantity> @integer 120 </> @part <Quantity> @integer 4 </> </>	
+valid		<DistributivePair> @role runs_wickets @part <Quantity> @integer 370 </> @part <Quantity> @integer 10 </> </>	all out: ten wickets is a whole innings
+breaks_only	P8	<DistributivePair> @role runs_wickets @part <Quantity> @integer 370 </> @part <Quantity> @integer 11 </> </>	a side loses at most ten wickets
+breaks_only	P8	<DistributivePair> @role runs_wickets @part <Quantity> @integer 370 </> @part <Quantity> @integer 2 @decimal_tail 5 </> </>	wickets are lost whole
+breaks_only	P8	<DistributivePair> @role runs_wickets @part <Quantity> @integer 370 @decimal_tail 5 </> @part <Quantity> @integer 2 </> </>	runs are scored whole
+breaks	P6	<DistributivePair> @role ratio @part <Quantity> @integer 0 </> @part <Quantity> @integer 1 </> </>	every ingredient of a ratio is positive, the first too
+valid		<DistributivePair> @role rate_in_population @part <Quantity> @integer 0 </> @part <Quantity> @integer 100000 </> </>	no case in a population is a rate
+breaks	P8	<DistributivePair> @role runs_wickets @part <Quantity> @integer 10 @power 5000 </> @part <Quantity> @integer 2 </> </>	a part with no value the rules compare breaks the role's rule
+breaks_only	P8	<DistributivePair> @role runs_wickets @part <Quantity> @sign negative @integer 5 </> @part <Quantity> @integer 2 </> </>	no side scores fewer than no runs
+breaks	P6	<DistributivePair> @role ratio @part <Quantity> @integer 2 </> @part <Quantity> @integer 1 </> @part <Quantity> @integer 0 </> </>	every ingredient of a ratio after the first is positive
+breaks	P4	<DistributivePair> @role split @part <Quantity> @sign negative @integer 5 </> @part <Quantity> @integer 40 </> </>	a percentage of a split is not negative
+breaks	P5	<DistributivePair> @role vitals @part <Quantity> @integer 10 @power 5000 </> @part <Quantity> @integer 80 </> </>	a part with no value the rules compare fits no range
+breaks	P3	<DistributivePair> @role out_of @part <Quantity> @integer 10 @power 5000 </> @part <Quantity> @integer 80 </> </>	a part with no value the rules compare breaks the role's rule
+breaks	P4	<DistributivePair> @role split @part <Quantity> @integer 10 @power 5000 </> @part <Quantity> @integer 20 </> </>	a part with no value the rules compare breaks the role's rule
+breaks	P6	<DistributivePair> @role ratio @part <Quantity> @integer 2 </> @part <Quantity> @integer 10 @power 5000 </> </>	a part with no value the rules compare breaks the role's rule
+breaks	P5	<DistributivePair> @role vitals @part <Quantity> @integer 1 </> @part <Quantity> @integer 80 </> </>	
+breaks	P5	<DistributivePair> @role vitals @part <Quantity> @integer 80 </> @part <Quantity> @integer 120 </> </>	
+breaks	P5	<DistributivePair> @role vitals @part <Quantity> @integer 40 </> @part <Quantity> @integer 8 </> </>	both parts lie in the range of one pressure unit: 40 only in millimetres, 8 only in centimetres
+breaks	P6	<DistributivePair> @role odds @part <Quantity> @integer 5 </> @part <Quantity> @integer 0 </> </>	
+breaks	P6	<DistributivePair> @role ratio @part <Quantity> @integer 5 </> @part <Quantity> @integer 0 </> </>	
+breaks_only	P7	<DistributivePair> @role dimensions @part <Quantity> @integer 2 @unit meter @unit_written m </> @part <Quantity> @integer 3 @unit kilogram @unit_written kg </> </>	dimensions in a length and a mass
+breaks	X1	<DistributivePair> @role vitals @part <Quantity> @integer 1 </> @part <Text> @words x </> </>	
+#
+# ------------------------------------------------------------- Interval
+breaks	R1	<Interval> @from <Quantity> @integer 5 @unit meter @unit_written meter </> @to <TemporalName> @hour 3 </> </>	
+breaks_only	R1	<Interval> @from <Quantity> @integer 5 @unit meter @unit_written m </> @to <Quantity> @integer 7 @unit meter @per_unit second @unit_written m/s </> </>	a length and a speed
+breaks_only	R1	<Interval> @from <Foo> </> @to <Bar> </> </>	two types the schema does not know
+breaks_only	R1	<Interval> @from <Quantity> @integer 5 @unit meter @unit_written m </> @to <Quantity> @integer 6 @unit kilogram @unit_written kg </> </>	units of two quantities
+breaks_only	R1	<Interval> @from <Quantity> @integer 5 @unit kilometer @unit_written km </> @to <Quantity> @integer 6 </> </>	one endpoint carries a unit, the other none
+valid		<Interval> @from <Quantity> @integer 2 @unit week @unit_written wks </> @to <Quantity> @integer 3 @unit month @unit_written mo </> </>	a calendar duration and an exact one measure one quantity
+valid		<Interval> @from <Quantity> @integer 6 @unit kilometer @per_unit hour @unit_written km/h </> @to <Quantity> @integer 5 @unit kilometer @per_unit minute @unit_written km/min </> </>	two scales of one quantity: values not compared
+valid		<Interval> @from <Quantity> @integer 5 @magnitude 6 @magnitude_written M </> @to <Quantity> @integer 2 @magnitude 9 @magnitude_written B </> </>	a magnitude is part of the value: five million to two billion ascends
+breaks_only	R2	<Interval> @from <Quantity> @integer 9 @unit kilometer @per_unit hour @unit_written km/h </> @to <Quantity> @integer 7 @unit kilometer @per_unit hour @unit_written km/h </> </>	one scale, descending
+breaks_only	R2	<Interval> @from <Quantity> @integer 50 @unit curr-usd @denomination minor @unit_written ¢ </> @to <Quantity> @integer 40 @unit curr-usd @denomination minor @unit_written ¢ </> </>	one scale in cents, descending
+valid		<Interval> @from <Quantity> @integer 50 @unit curr-usd @denomination minor @unit_written ¢ </> @to <Quantity> @integer 2 @unit curr-usd @unit_written $ </> </>	cents to dollars: two scales, values not compared
+breaks_only	R1	<Interval> @from <Quantity> @integer 2 @unit week @unit_written wks </> @to <Quantity> @integer 3 @unit meter @unit_written m </> </>	a duration and a length
+breaks	R2	<Interval> @from <Quantity> @integer 98 </> @to <Quantity> @integer 67 </> </>	
+breaks	R2	<Interval> @from <Quantity> @integer 1 @magnitude 6 @magnitude_written M </> @to <Quantity> @integer 2 @magnitude 3 @magnitude_written K </> </>	
+breaks	R2	<Interval> @from <Quantity> @integer 5 </> @to <Quantity> @integer 5 </> </>	
+breaks_only	R2	<Interval> @from <Quantity> @integer 9007199254740993 </> @to <Quantity> @integer 9007199254740992 </> </>	adjacent values a float cannot tell apart
+valid		<Interval> @from <Quantity> @integer 10 @power -1 </> @to <Quantity> @integer 10 @power -6 </> </>	a serial dilution runs from the strongest: 10^-1 to 10^-6
+breaks_only	R2	<Interval> @from <Quantity> @integer 10 @power 6 </> @to <Quantity> @integer 10 @power 3 </> </>	positive powers are ordered by value: 10^6 is above 10^3
+breaks_only	R2	<Interval> @from <Quantity> @integer 10 @power 5000 </> @to <Quantity> @integer 10 @power 5001 </> </>	an endpoint with no value the rules compare cannot be shown in order
+breaks_only	R2	<Interval> @from <Quantity> @integer 10 @power 3 </> @to <Quantity> @integer 10 @power 5000 </> </>	one endpoint with no value the rules compare is enough
+breaks_only	R2	<Interval> @from <Quantity> @integer 10 @power -3 </> @to <Quantity> @integer 10 @power -3 </> </>	equal powers are no range
+breaks_only	R2	<Interval> @from <Quantity> @integer 10 @power -3 </> @to <Quantity> @integer 2 @power -12 </> </>	powers of two bases are compared by value: 10^-3 is above 2^-12
+valid		<Interval> @from <Quantity> @integer 10 @power -5 </> @to <Quantity> @integer 10 @power -3 </> </>	
+breaks	R3	<Interval> @from <TemporalName> @year 1918 </> @to <TemporalName> @year 1914 </> </>	
+valid		<Interval> @from <TemporalName> @year 428 </> @to <TemporalName> @year 348 @era bc </> </>	years an era counting backward dates run from the larger to the smaller
+breaks	R3	<Interval> @from <TemporalName> @year 348 </> @to <TemporalName> @year 428 @era bc </> </>	
+breaks	R3	<Interval> @from <TemporalName> @year 1918 </> @to <TemporalName> @year 1914 @era ad </> </>	an era counting forward keeps the order
+valid		<Interval> @from <TemporalName> @year 50 @era bc </> @to <TemporalName> @year 30 @era ad </> </>	an era counting backward comes before one counting forward
+breaks	R3	<Interval> @from <TemporalName> @year 30 @era ad </> @to <TemporalName> @year 50 @era bc </> </>	
+valid		<Interval> @from <TemporalName> @written_order md @month 3 @day 15 </> @to <TemporalName> @written_order mdy @month 3 @day 20 @year 44 @era bc </> </>	a date within one year of an era counting backward runs forward
+breaks	R3	<Interval> @from <TemporalName> @written_order mdy @month 3 @day 20 @year 44 @era bc </> @to <TemporalName> @written_order mdy @month 3 @day 15 @year 44 @era bc </> </>	
+valid		<Interval> @from <TemporalName> @written_order md @month 5 @day 3 </> @to <TemporalName> @written_order md @month 4 @day 30 </> </>	endpoints that write no year may wrap across the year end
+valid		<Interval> @from <TemporalName> @month 11 </> @to <TemporalName> @month 2 </> </>	undated month endpoints may wrap across the year end
+valid		<Interval> @from <TemporalName> @written_order my @month 11 @year 2024 </> @to <TemporalName> @written_order my @month 2 @year 2025 </> </>	dated endpoints retain calendar order across the year end
+valid		<Interval> @from <TemporalName> @hour 22 </> @to <TemporalName> @hour 2 </> </>	clock endpoints remain unordered across midnight
+breaks_only	R3	<Interval> @from <TemporalName> @written_order my @month 11 @year 2024 </> @to <TemporalName> @written_order my @month 2 @year 2024 </> </>	explicit years keep descending months ordered within their year
+valid		<Interval> @from <TemporalName> @fiscal_period q3 </> @to <TemporalName> @fiscal_period q1 </> </>	periods without their years may wrap one fiscal year
+valid		<Interval> @from <TemporalName> @month 11 @fiscal_period q3 </> @to <TemporalName> @month 2 @fiscal_period q1 </> </>	months and fiscal periods without their years may wrap one year
+valid		<Interval> @from <TemporalName> @fiscal_period q1 @year 2024 </> @to <TemporalName> @fiscal_period q3 @year 2025 </> </>	fiscal periods run by year first
+valid		<Interval> @from <TemporalName> @fiscal_period year @year 2023 </> @to <TemporalName> @fiscal_period year @year 2025 </> </>	whole fiscal years run by their years (FY2023-FY2025)
+breaks	R3	<Interval> @from <TemporalName> @fiscal_period year @year 2025 </> @to <TemporalName> @fiscal_period year @year 2023 </> </>	
+valid		<Interval> @from <TemporalName> @fiscal_period year @year 2023 </> @to <TemporalName> @fiscal_period q2 @year 2024 </> </>	a whole fiscal year to a quarter of a later one runs by their years
+breaks	R3	<Interval> @from <TemporalName> @fiscal_period q2 @year 2025 </> @to <TemporalName> @fiscal_period year @year 2024 </> </>	
+valid		<Interval> @from <TemporalName> @written_order mdy @month 3 @day 15 @year 2020 </> @to <TemporalName> @written_order md @month 4 @day 20 </> </>	an end without the year has the start's: March 15, 2020-April 20 runs forward
+valid		<Interval> @from <TemporalName> @written_order md @month 12 @day 28 </> @to <TemporalName> @written_order mdy @month 1 @day 3 @year 2021 </> </>	December 28-January 3, 2021 wraps across the year end
+valid		<Interval> @from <TemporalName> @written_order md @month 9 @day 1 </> @to <TemporalName> @written_order mdy @month 6 @day 30 @year 2021 </> </>	September 1-June 30, 2021: an academic year
+valid		<Interval> @from <TemporalName> @written_order day_month_word @day 24 @month 12 </> @to <TemporalName> @written_order day_month_word @day 2 @month 1 </> </>	24 December-2 January wraps across the year end
+breaks_only	R3	<Interval> @from <TemporalName> @written_order mdy @month 5 @day 20 @year 2020 </> @to <TemporalName> @written_order mdy @month 3 @day 15 @year 2020 </> </>	both write one year: May 20, 2020-March 15, 2020 runs back
+breaks_only	R3	<Interval> @from <TemporalName> @written_order md @month 3 @day 25 </> @to <TemporalName> @written_order md @month 3 @day 20 </> </>	a day inversion within one month never wraps: March 25-20
+valid		<Interval> @from <TemporalName> @fiscal_period q4 @year 2023 </> @to <TemporalName> @fiscal_period q1 @year 2024 </> </>	Q4 2023-Q1 2024 runs forward by year
+breaks_only	R3	<Interval> @from <TemporalName> @fiscal_period q3 @year 2024 </> @to <TemporalName> @fiscal_period q1 @year 2024 </> </>	within one year Q3-Q1 runs back
+valid		<Interval> @from <TemporalName> @written_order md @month 5 @day 20 </> @to <TemporalName> @written_order mdy @month 3 @day 15 @year 2020 </> </>	a start without its year may lie in the year before the end's: May 20-March 15, 2020
+breaks_only	R3	<Interval> @from <TemporalName> @written_order md @month 3 @day 25 </> @to <TemporalName> @written_order mdy @month 3 @day 20 @year 44 @era bc </> </>	March 25-20, 44 BC: a date within one year runs forward in an era counting backward too
+valid		<Interval> @from <TemporalName> @year 50 @era bc </> @to <TemporalName> @year 30 @era bce </> </>	two spellings of one era counting backward: the years run from the larger
+breaks_only	R3	<Interval> @from <TemporalName> @year 30 @era bce </> @to <TemporalName> @year 50 @era bc </> </>	30 BCE-50 BC runs back
+valid		<Interval> @from <TemporalName> @fiscal_period h1 </> @to <TemporalName> @fiscal_period q3 </> </>	a half opens with its first quarter: H1-Q3 runs forward
+breaks_only	R3	<Interval> @from <TemporalName> @fiscal_period q4 @year 2024 </> @to <TemporalName> @fiscal_period h1 @year 2024 </> </>	Q4-H1 within one year runs back
+valid		<Interval> @from <TemporalName> @fiscal_period q4 </> @to <TemporalName> @fiscal_period q1 @year 2024 </> </>	a start without its year may lie in the fiscal year before: Q4-Q1 2024
+valid		<Interval> @from <TemporalName> @fiscal_period q3 @year 2024 </> @to <TemporalName> @fiscal_period q1 </> </>	an end without its year may lie in the fiscal year after: Q3 2024-Q1
+breaks	R4	<Interval> @from <Quantity> @integer 112 </> @to <Quantity> @integer 915 </> @end_abbreviated true </>	
+breaks	R4	<Interval> @from <Quantity> @integer 112 </> @to <Quantity> @integer 1150 </> @end_abbreviated true </>	
+breaks	R4	<Interval> @from <TemporalName> @hour 9 </> @to <TemporalName> @hour 11 </> @end_abbreviated true </>	
+breaks	R4	<Interval> @from <Quantity> @numerator 1 @denominator 2 </> @to <Quantity> @numerator 3 @denominator 4 </> @end_abbreviated true </>	
+breaks	R4	<Interval> @from <IndexVector> @scheme chapter_verse @separator colon @component 12 @component 1 </> @to <IndexVector> @scheme chapter_verse @separator colon @component 13 @component 2 </> @end_abbreviated true </>	
+breaks	R4	<Interval> @from <Text> @words a </> @to <Text> @words b </> @end_abbreviated true </>	
+breaks	R5	<Interval> @from <Interval> @from <Quantity> @integer 1 </> @to <Quantity> @integer 2 </> </> @to <Quantity> @integer 3 </> </>	
+breaks	R5	<Interval> @from <DistributivePair> @role score @part <Quantity> @integer 1 </> @part <Quantity> @integer 2 </> </> @to <DistributivePair> @role score @part <Quantity> @integer 3 </> @part <Quantity> @integer 4 </> </> </>	
+breaks	R6	<Interval> @from <Quantity> @integer 1 @approximation approximately @approximation_written \~ </> @to <Quantity> @integer 2 </> </>	
+breaks	N7	<Interval> @from <Quantity> @integer 5 </> @to <Quantity> @integer 10 </> @approximation approximately </>	
+breaks	N7	<Interval> @from <Quantity> @integer 5 </> @to <Quantity> @integer 10 </> @approximation_written \~ </>	
+breaks	R6	<Interval> @from <Quantity> @integer 1 @approximation approximately </> @to <Quantity> @integer 2 </> </>	
+#
+# ---------------------------------------------------------- Text and more
+breaks	B37	<Text> </>	
+breaks	B37	<Text> @words a @symbol + </>	
+breaks	B37	<Text> @written Dr. </>	
+breaks	B37	<Text> @reading slash </>	
+breaks	B37	<Text> @expansion_class abbreviation </>	
+breaks	B43	<HeadedNumber> @head_position before @number <Quantity> @integer 1 </> </>	
+breaks	C3	<HeadedNumber> @head_position before @head <Text> @words Flights </> @number <Quantity> @integer 1 </> @number <Quantity> @integer 2 </> </>	
+breaks	C3	<HeadedNumber> @head_position before @head <Text> @words Flights </> @number <Identifier> @scheme transit @separator none @segment 208 </> @coordinator <Text> @words and </> @number <Identifier> @scheme room @separator none @segment 471 </> </>	
+breaks	AD1	<Address> @region <Text> @words MA </> </>	
+breaks_only	AD1	<Address> @postal_code <Identifier> @scheme postal @separator none @segment 70130 </> </>	
+breaks	B45	<Sequence> @item <Text> @words a </> </>	
+breaks	B45	<Sequence> @item <Sequence> @item <Text> @words a </> @item <Text> @words b </> </> @item <Text> @words c </> </>	
+breaks	ATTACH	<Quantity> @integer 5 @proclitic ב </>	
+breaks	ATTACH	<Quantity> @integer 1991 @enclitic_function and </>	
+breaks_only	ATTACH	<Quantity> @integer 5 @proclitic ב @enclitic_function in </>	the clitics on each side pair with their own functions
+breaks	ATTACH	<Quantity> @integer 5 @suffix s </>	
+breaks	ATTACH	<Quantity> @integer 5 @suffix_function plural </>	
+breaks_only	AD1	<Address> @region <Text> @words Louisiana </> </>	
+#
+# ------------------------------------- rules beyond the field inventory
+breaks	Q5	<Quantity> @integer 007 </>	ontology 2.3 (8): a leading-zero run is never a count
+breaks	AD2	<Street> @name <Text> @words Vassar </> </>	ontology 2.2: a Street never appears on its own; it is always the street child of an Address
+breaks	AD3	<Address> @locality <Text> @words Boston </> @postal_code <Identifier> @scheme unknown @separator none @segment 02139 </> </>	ontology 3.13: postal_code is the postal code, with scheme postal
+breaks	T4	<TemporalName> @meridiem pm </>	ontology 3.5: a meridiem requires an hour from 1 to 12, so a meridiem without an hour breaks T4
+breaks	SCHEMA	<Address> @street <Street> @name <Quantity> @integer 5 </> </> @locality <Text> @words Boston </> </>	ontology 2.3 and 3.14: a node-valued field accepts only the types its table names (Street.name: Text or SequencePosition); the marshaller checks single-type fields only
+breaks	P3	<DistributivePair> @role out_of @part <Quantity> @integer 2 @decimal_tail 5 </> @part <Quantity> @integer 2 </> </>	ontology 2.3 (8): the first part does not exceed the second, compared by value (2.5 against 2)
+valid		<DistributivePair> @role ratio @part <Quantity> @integer 1 </> @part <Quantity> @integer 0 @decimal_tail 5 </> </>	ontology 2.3 (8): a ratio has a positive second part, and 0.5 is positive, though its integer part is 0
+breaks	P3	<DistributivePair> @role out_of @part <Quantity> @integer 1 @numerator 1 @denominator 2 </> @part <Quantity> @integer 1 </> </>	ontology 2.3 (8): compared by value, a mixed number included (1 1/2 against 1)
+breaks_only	R2	<Interval> @from <Quantity> @integer 1 @numerator 1 @denominator 2 @magnitude 6 @magnitude_written M </> @to <Quantity> @integer 1200000 </> </>	ontology 2.3 (8): a magnitude scales the whole mixed number, so 1 1/2M is 1500000
+breaks_only	Q1	<Quantity> @part <Quantity> @integer 2 @unit hour @unit_written h </> @part <Quantity> @integer 3 @unit meter @unit_written m </> @part <Quantity> @integer 4 @unit minute @unit_written min </> </>	ontology 2.3 (5): a unit of no chain family between two that descend
+valid		<Quantity> @part <Quantity> @integer 2 @unit hour @unit_written h </> @part <Quantity> @integer 05 @unit minute @unit_written m </> </>	ontology 2.3 (8): a chain link keeps its digits as written, a leading zero included
+# ----------------------------------- principles that consult a locale parameter
+# Under `en` the parameters license more than English writing uses: what
+# any plan, clock or role allows is readable everywhere.
+valid		<Identifier> @scheme telephone @separator none @segment 55501 </>	telephone grouping: a five-digit national number written whole is a grouping of the plans of Saint Helena and Niue, licensed everywhere, beyond the North American plan's one to four digits per group
+valid		<Identifier> @scheme telephone @separator none @segment 555 @separator hyphen @segment 01478 </>	telephone grouping: three then five digits is a grouping several plans write, beyond the North American plan's one to four digits per group
+valid		<TemporalName> @hour 24 @minute 00 </>	clock: 24:00, the end of a day, is licensed everywhere (ISO 8601, timetables), beyond the 0 to 23 of the hour cycle
+breaks	T4	<TemporalName> @hour 24 @minute 30 </>	
+breaks	T4	<TemporalName> @hour 0 @meridiem pm </>	
+valid		<HeadedNumber> @head_position before @head <Text> @words Tel </> @number <Identifier> @scheme telephone @separator colon @segment 4825193 </> </>	leading separators: the label colon joins a head written before the number (Tel:03), beside the leading separators (none, paren, hash)
+breaks	I1	<Identifier> @scheme unknown @separator colon @segment 120 </>	
+breaks	P5	<DistributivePair> @role vitals @part <Quantity> @integer 500 </> @part <Quantity> @integer 400 </> </>	
+breaks	P5	<DistributivePair> @role vitals @part <Quantity> @integer 10 @power -2 </> @part <Quantity> @integer 80 </> </>	a negative power has its value, 1/100, below the second part

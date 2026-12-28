@@ -1,0 +1,27 @@
+[package]
+name = "night-heron-structure"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Typed linguistic AST, ambiguity envelope, and Datalog constraint checker for Night Heron."
+readme = "README.md"
+documentation = "https://docs.rs/night-heron-structure"
+keywords = ["tts", "text-normalization", "nlp", "fst", "speech"]
+categories = ["text-processing", "algorithms"]
+include = ["LICENSE", "NOTICE", "README.md", "src/**/*", "data/*.json", "testdata/**"]
+
+[lib]
+name = "night_heron_structure"
+path = "src/lib.rs"
+
+[dependencies]
+ascent = { workspace = true }
+night-heron-quark = { workspace = true }
+oxilangtag = { workspace = true }
+regex = { workspace = true }
+rust_iso639 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
