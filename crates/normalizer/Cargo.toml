@@ -26,8 +26,8 @@ path = "src/lib.rs"
 [dependencies]
 cxx = { workspace = true }
 md-5 = { workspace = true }
-night-heron-quark = { version = "0.1.0", path = "../quark", default-features = false }
-night-heron-structure = { version = "0.1.0", path = "../structure", default-features = false }
+night-heron-quark = { version = "0.1.1", path = "../quark", default-features = false }
+night-heron-structure = { version = "0.1.1", path = "../structure", default-features = false }
 openfst = { workspace = true }
 openfst-sys = { workspace = true }
 ort = { workspace = true, optional = true }

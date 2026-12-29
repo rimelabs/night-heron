@@ -9,7 +9,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.92"
 license = "Apache-2.0"
@@ -21,7 +21,7 @@ clap = { version = "4.5", features = ["derive"] }
 cxx = "1.0"
 cxx-build = "1.0"
 md-5 = "0.11"
-night-heron-quark = { version = "0.1.0", path = "crates/quark", default-features = false }
+night-heron-quark = { version = "0.1.1", path = "crates/quark", default-features = false }
 openfst = "0.1.1"
 openfst-sys = "0.1.1"
 ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "api-24"] }

@@ -9,7 +9,7 @@ points higher than the strongest of three widely used open-source normalization
 systems, at a median latency of 3.7 ms per sentence.
 
 This repository contains the Rust runtime and the `night-heron` command-line
-tool. Release `v0.1.0` ships the English grammar and scorer under Apache 2.0.
+tool. Release `v0.1.1` ships the English grammar and scorer under Apache 2.0.
 The grammar runs on its own, on a CPU, without the scorer.
 
 ## Benchmarks
@@ -59,21 +59,21 @@ cargo install --locked night-heron-cli --no-default-features --features scorer,o
 ### 2. Download the English grammar and scorer
 
 Both are published on
-[GitHub Releases](https://github.com/rimelabs/night-heron/releases/tag/v0.1.0):
+[GitHub Releases](https://github.com/rimelabs/night-heron/releases/tag/v0.1.1):
 
 ```sh
 # English grammar (~2 MiB), required
-curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.0/night-heron-grammar-v0.1.0.tar.gz
+curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.1/night-heron-grammar-v0.1.1.tar.gz
 
 # English scorer (~245 MiB), optional
-curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.0/night-heron-scorer-v0.1.0.tar.gz
+curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.1/night-heron-scorer-v0.1.1.tar.gz
 
 # SHA-256 checksums
-curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.0/SHA256SUMS
+curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.1/SHA256SUMS
 
 sha256sum -c --ignore-missing SHA256SUMS   # macOS: shasum -a 256 -c SHA256SUMS
-tar -xzf night-heron-grammar-v0.1.0.tar.gz   # unpacks to ./en/
-tar -xzf night-heron-scorer-v0.1.0.tar.gz    # unpacks to ./en/scorer/
+tar -xzf night-heron-grammar-v0.1.1.tar.gz   # unpacks to ./en/
+tar -xzf night-heron-scorer-v0.1.1.tar.gz    # unpacks to ./en/scorer/
 ```
 
 The scorer is trained for one grammar. `far_fingerprint` in

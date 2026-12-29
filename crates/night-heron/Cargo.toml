@@ -20,9 +20,9 @@ cuda = ["scorer", "night-heron-normalizer/cuda"]
 ort-load-dynamic = ["scorer", "night-heron-normalizer/ort-load-dynamic"]
 
 [dependencies]
-night-heron-normalizer = { version = "0.1.0", path = "../normalizer", default-features = false }
-night-heron-quark = { version = "0.1.0", path = "../quark", default-features = false }
-night-heron-structure = { version = "0.1.0", path = "../structure", default-features = false }
+night-heron-normalizer = { version = "0.1.1", path = "../normalizer", default-features = false }
+night-heron-quark = { version = "0.1.1", path = "../quark", default-features = false }
+night-heron-structure = { version = "0.1.1", path = "../structure", default-features = false }
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(docsrs)'] }
