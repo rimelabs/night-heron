@@ -63,17 +63,17 @@ Both are published on
 
 ```sh
 # English grammar (~2 MiB), required
-curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.0/night-heron-en-grammar-v0.1.0.tar.gz
+curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.0/night-heron-grammar-v0.1.0.tar.gz
 
 # English scorer (~245 MiB), optional
-curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.0/night-heron-en-scorer-v0.1.0.tar.gz
+curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.0/night-heron-scorer-v0.1.0.tar.gz
 
 # SHA-256 checksums
 curl -fsSLO https://github.com/rimelabs/night-heron/releases/download/v0.1.0/SHA256SUMS
 
 sha256sum -c --ignore-missing SHA256SUMS   # macOS: shasum -a 256 -c SHA256SUMS
-tar -xzf night-heron-en-grammar-v0.1.0.tar.gz   # unpacks to ./en/
-tar -xzf night-heron-en-scorer-v0.1.0.tar.gz    # unpacks to ./en/scorer/
+tar -xzf night-heron-grammar-v0.1.0.tar.gz   # unpacks to ./en/
+tar -xzf night-heron-scorer-v0.1.0.tar.gz    # unpacks to ./en/scorer/
 ```
 
 The scorer is trained for one grammar. `far_fingerprint` in
