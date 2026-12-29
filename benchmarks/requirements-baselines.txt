@@ -1,0 +1,4 @@
+# The baseline systems compared in the top-level README, each with its default English settings.
+zyphra-textnorm==0.4.1
+nemo_text_processing==1.2.0
+wetext==0.2.1

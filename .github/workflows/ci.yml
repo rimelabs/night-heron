@@ -1,0 +1,144 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  fmt:
+    name: rustfmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+
+  clippy:
+    name: clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --workspace --all-targets --no-default-features -- -D warnings
+      - run: cargo clippy -p night-heron-normalizer -p night-heron -p night-heron-cli --all-targets --features scorer -- -D warnings
+      - run: cargo check -p night-heron-normalizer -p night-heron -p night-heron-cli --no-default-features --features scorer,cuda,ort-load-dynamic
+
+  test:
+    name: test (ubuntu-latest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Grammar-only tests
+        run: cargo test --workspace --no-default-features
+      - name: Scorer tests (CPU prebuilt ORT)
+        run: cargo test -p night-heron-normalizer -p night-heron -p night-heron-cli --features scorer
+      - name: Doc tests
+        run: cargo test --workspace --doc --no-default-features
+
+  test-macos:
+    name: test (macos-latest, experimental)
+    runs-on: macos-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --no-default-features
+      - run: cargo test -p night-heron-normalizer -p night-heron -p night-heron-cli --features scorer
+
+  msrv:
+    name: msrv (1.92.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.92.0
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --no-default-features
+      - run: cargo check -p night-heron-normalizer -p night-heron -p night-heron-cli --no-default-features --features scorer,ort-load-dynamic
+
+  docs-rs:
+    name: docs.rs build
+    runs-on: ubuntu-latest
+    env:
+      DOCS_RS: "1"
+      RUSTDOCFLAGS: -D warnings -D rustdoc::broken-intra-doc-links
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo doc --workspace --no-deps --no-default-features
+      - run: cargo doc -p night-heron-normalizer -p night-heron --no-deps --no-default-features --features scorer,cuda,ort-load-dynamic
+
+  deny:
+    name: cargo-deny
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses bans sources
+
+  package:
+    name: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Inspect package file lists
+        run: |
+          for pkg in night-heron-quark night-heron-structure night-heron-normalizer night-heron night-heron-cli; do
+            echo "=== ${pkg} ==="
+            cargo package --list -p "${pkg}"
+          done
+      - name: Dry-run workspace publish and verify tarball sizes (< 10 MiB)
+        shell: bash
+        run: |
+          cargo publish --workspace --dry-run
+          cargo package --workspace --no-verify
+          for pkg in night-heron-quark night-heron-structure night-heron-normalizer night-heron night-heron-cli; do
+            shopt -s nullglob
+            matches=(target/package/"${pkg}"-[0-9]*.crate)
+            test "${#matches[@]}" -eq 1
+            size=$(stat -c%s "${matches[0]}")
+            echo "${matches[0]}: ${size} bytes"
+            test "$size" -lt 10485760
+          done
+
+  data-invariants:
+    name: data & repository invariants
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check no stray build files
+        run: |
+          stray=$(find . -name 'BUILD.bazel' -not -path './.git/*')
+          if [ -n "$stray" ]; then
+            echo "Unexpected build files found:"
+            echo "$stray"
+            exit 1
+          fi
+      - name: Check embedded structure JSON invariants
+        run: |
+          jq -e '(.locales | keys) == ["und"]' crates/structure/data/parameters.json
+          jq -e '[.sets[] | select(.[1] == "ordinal_suffix.code")] | length == 0' crates/structure/data/locale_facts.json
+          jq -e '(.read_units | keys) == ["en"] and (has("table_units") | not) and ((.written_forms["written_unit.supplement"] | keys) == ["en", "und"])' crates/structure/data/unit_facts.json
+          if grep -rnE '("documentation"|\.tsv)' crates/structure/data/*.json; then
+            echo "Unexpected documentation or table-path string in embedded structure JSON!"
+            exit 1
+          fi

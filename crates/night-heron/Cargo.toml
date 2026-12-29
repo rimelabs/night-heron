@@ -1,0 +1,34 @@
+[package]
+name = "night-heron"
+description = "Neurosymbolic text normalization combining OpenFST grammars, structural constraints, and an optional neural ONNX span scorer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/night-heron"
+readme = "README.md"
+keywords = ["text-normalization", "tts", "nlp", "fst", "speech"]
+categories = ["text-processing"]
+include = ["LICENSE", "NOTICE", "README.md", "src/**/*"]
+
+[features]
+default = ["ort-download-binaries"]
+ort-download-binaries = ["night-heron-normalizer/ort-download-binaries"]
+scorer = ["night-heron-normalizer/scorer"]
+cuda = ["scorer", "night-heron-normalizer/cuda"]
+ort-load-dynamic = ["scorer", "night-heron-normalizer/ort-load-dynamic"]
+
+[dependencies]
+night-heron-normalizer = { version = "0.1.0", path = "../normalizer", default-features = false }
+night-heron-quark = { version = "0.1.0", path = "../quark", default-features = false }
+night-heron-structure = { version = "0.1.0", path = "../structure", default-features = false }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(docsrs)'] }
+
+[package.metadata.docs.rs]
+no-default-features = true
+features = ["scorer", "cuda", "ort-load-dynamic"]
+targets = ["x86_64-unknown-linux-gnu"]
+rustdoc-args = ["--cfg", "docsrs"]

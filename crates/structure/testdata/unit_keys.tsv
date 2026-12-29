@@ -1,0 +1,40 @@
+# Unit catalogue keys, tab-separated: key<TAB>verdict<TAB>note
+#
+# verdict `key`: a key; `refused`: not a key. Every unit named is one CLDR
+# lists, so a reader that checks a key against CLDR's units and one that
+# checks its syntax alone judge it alike.
+#
+# ------------------------------------------------------------------- keys
+kilometer	key
+kilowatt-hour	key
+arc-minute	key
+percent	key
+part-per-1e6	key	one -per- before a unit constant
+curr-usd	key
+xxx-times	key
+square-meter	key
+cubic-meter	key
+pow4-meter	key
+pow15-meter	key
+square-xxx-angstrom	key
+# ---------------------------------------------------------------- refused
+pow2-meter	refused	square- writes it
+pow3-meter	refused	cubic- writes it
+pow16-meter	refused	past CLDR's pow15
+pow1-meter	refused
+pow0-meter	refused
+pow04-meter	refused	a powN is canonical
+square	refused	a dimensionality prefix needs a unit
+meter-cubic	refused
+square-cubic-meter	refused
+kilometer-per-hour	refused	a rate is a unit over per_unit keys
+curr-usd-per-night	refused
+xxx-beat-per-minute	refused
+meter-per-1e6-per-1e9	refused	a key divides once
+per-hour	refused
+curr-us	refused
+xxx-ab	refused	a private-use name is three to eight characters
+xxx-abcdefghi	refused
+Meter	refused
+kilo:meter	refused
+USD	refused

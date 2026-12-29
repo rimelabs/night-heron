@@ -1,0 +1,14 @@
+Night Heron Synthetic Toy Grammar Test Fixtures
+
+These files are 100% synthetic English toy WFST archives and test sentences
+used exclusively for offline unit and integration testing of the Night Heron
+workspace. They are excluded from published crates.io tarballs.
+
+Generated: 2026-12-28
+License: Apache-2.0 (Copyright 2026 Rime Labs, Inc.)
+
+SHA-256 checksums:
+29e6a549871812baae908ebac3d4a11d551ac0a47290228500eeec7cc57de0af  classify.far
+6c8a4cf3ac915f4b40ba36467b61886958e2d3e65dc3b610d96e28f350cc708c  verbalize.far
+66acadcde357c247c93e9d2b02b4c86e78c099d2ea48cf2eb9e4c9ecdf329e2c  tables.tsv
+c35b04d066b4682e8b5d3c8b43e3ebe41e95a72f15336ad5cc35aa848f1452e7  toy_sentences.tsv

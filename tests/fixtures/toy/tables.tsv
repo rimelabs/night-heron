@@ -1,0 +1,81 @@
+# quark TABLES v1
+digit_group_table	spell	pairs
+linearizer_table	abbreviated_end	2
+linearizer_table	apostrophes	' ’
+linearizer_table	backward_eras	
+linearizer_table	decimal_mark	.
+linearizer_table	group_mark	,
+linearizer_table	group_size	3
+linearizer_table	language	en
+linearizer_table	letter_joiner	-
+linearizer_table	meridiem_once	last
+linearizer_table	secondary_group_size	3
+linearizer_table	word_separator	space
+mark_sound_table	!	!
+mark_sound_table	"	"
+mark_sound_table	#	
+mark_sound_table	%	percent
+mark_sound_table	'	
+mark_sound_table	(	(
+mark_sound_table	)	)
+mark_sound_table	*	
+mark_sound_table	,	,
+mark_sound_table	-	,
+mark_sound_table	--	,
+mark_sound_table	.	.
+mark_sound_table	/	slash
+mark_sound_table	:	:
+mark_sound_table	;	;
+mark_sound_table	<	less than
+mark_sound_table	>	greater than
+mark_sound_table	?	?
+mark_sound_table	[	
+mark_sound_table	\	
+mark_sound_table	]	
+mark_sound_table	^	
+mark_sound_table	_	
+mark_sound_table	`	
+mark_sound_table	{	
+mark_sound_table	|	
+mark_sound_table	}	
+mark_sound_table	~	approximately
+mark_sound_table	§	
+mark_sound_table	«	
+mark_sound_table	¶	
+mark_sound_table	·	
+mark_sound_table	»	
+mark_sound_table	×	times
+mark_sound_table	–	,
+mark_sound_table	—	,
+mark_sound_table	‘	
+mark_sound_table	’	
+mark_sound_table	“	
+mark_sound_table	”	
+mark_sound_table	•	
+mark_sound_table	…	
+mark_sound_table	→	to
+mark_sound_table	␤	.
+mark_table	!	closes
+mark_table	"	quotes
+mark_table	'	quotes
+mark_table	(	opens
+mark_table	)	closes
+mark_table	,	closes
+mark_table	.	closes
+mark_table	:	closes
+mark_table	;	closes
+mark_table	?	closes
+spell_name_table	-	dash
+spell_name_table	0	zero
+spell_name_table	1	one
+spell_name_table	2	two
+spell_name_table	3	three
+spell_name_table	4	four
+spell_name_table	5	five
+spell_name_table	6	six
+spell_name_table	7	seven
+spell_name_table	8	eight
+spell_name_table	9	nine
+top_level_domain_table	com	delegated
+unit_catalogue	curr-eur	currency
+unit_catalogue	curr-usd	currency

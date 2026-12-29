@@ -1,0 +1,70 @@
+[package]
+name = "night-heron-normalizer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Core neurosymbolic text-normalization runtime (OpenFST WFST grammars and optional ONNX span scorer) for Night Heron."
+readme = "README.md"
+documentation = "https://docs.rs/night-heron-normalizer"
+keywords = ["text-normalization", "tts", "nlp", "fst", "speech"]
+categories = ["text-processing", "algorithms"]
+include = [
+  "build.rs",
+  "bridge/**/*",
+  "src/**/*",
+  "LICENSE",
+  "NOTICE",
+  "README.md",
+]
+
+[lib]
+name = "night_heron_normalizer"
+path = "src/lib.rs"
+
+[dependencies]
+cxx = { workspace = true }
+md-5 = { workspace = true }
+night-heron-quark = { version = "0.1.0", path = "../quark", default-features = false }
+night-heron-structure = { version = "0.1.0", path = "../structure", default-features = false }
+openfst = { workspace = true }
+openfst-sys = { workspace = true }
+ort = { workspace = true, optional = true }
+regex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, optional = true }
+thiserror = { workspace = true }
+tokenizers = { workspace = true, optional = true }
+tracing = { workspace = true, optional = true }
+unicode-blocks = { workspace = true }
+unicode-normalization = { workspace = true }
+
+[build-dependencies]
+cxx-build = { workspace = true }
+
+[dev-dependencies]
+night-heron-normalizer = { path = ".", features = ["testing"] }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+
+[features]
+default = ["ort-download-binaries"]
+ort-download-binaries = [
+  "ort?/download-binaries",
+  "ort?/tls-rustls",
+  "ort?/copy-dylibs",
+]
+scorer = ["dep:ort", "dep:tokenizers", "dep:serde_json", "dep:tracing"]
+cuda = ["scorer", "ort/cuda"]
+ort-load-dynamic = ["scorer", "ort/load-dynamic"]
+testing = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(docsrs)'] }
+
+[package.metadata.docs.rs]
+no-default-features = true
+features = ["scorer", "cuda", "ort-load-dynamic"]
+targets = ["x86_64-unknown-linux-gnu"]
+rustdoc-args = ["--cfg", "docsrs"]

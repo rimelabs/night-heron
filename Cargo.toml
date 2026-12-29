@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/quark",
+  "crates/structure",
+  "crates/normalizer",
+  "crates/night-heron",
+  "crates/cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "Apache-2.0"
+repository = "https://github.com/rimelabs/night-heron"
+
+[workspace.dependencies]
+ascent = "0.8.1"
+clap = { version = "4.5", features = ["derive"] }
+cxx = "1.0"
+cxx-build = "1.0"
+md-5 = "0.11"
+night-heron-quark = { version = "0.1.0", path = "crates/quark", default-features = false }
+openfst = "0.1.1"
+openfst-sys = "0.1.1"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "api-24"] }
+oxilangtag = { version = "0.1.5", features = ["serde"] }
+regex = { version = "1.12.2", features = ["unicode"] }
+rust_iso639 = "0.0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3.27.0"
+thiserror = "2.0"
+tokenizers = { version = "0.22.0", default-features = false, features = ["onig"] }
+tracing = "0.1"
+unicode-blocks = "0.1.10"
+unicode-normalization = "0.1"

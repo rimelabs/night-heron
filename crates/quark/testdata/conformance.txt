@@ -1,0 +1,169 @@
+# quark conformance corpus
+#
+# Tab-separated. kind<TAB>input<TAB>expected[<TAB>expected spans]
+#
+# kind `parse`   : input = label sequence as symbol-table names (bytes as their
+#                  printable character or <0xNN>; <Type>, </>, @field, ~attr,
+#                  <WORD>, <MARK>, <DIRECTIVE>, #quark=1), parsed in C mode.
+#                  expected = the readable quark rendering, or
+#                  `ERROR <code>` naming the parse error the stream must raise.
+# kind `parse_v` : same, parsed in V mode (exactly one node).
+# kind `path`    : six columns: path, ilabels, olabels (two equal-length symbol
+#                  lists, <epsilon> for 0: one classifier path, arc by arc),
+#                  the sentence, the expected rendering, and the spans of every
+#                  top-level token (`start-end` in codepoints, end exclusive,
+#                  after the segment rule and whitespace trim of the
+#                  notation). Generated from a toy grammar's one-best paths.
+# kind `path_manual`: a `path` row written by hand (never regenerated), with
+#                  a seventh column naming it (S1, S2, ...). These pin the
+#                  segment rule on alignments the toy grammar does not produce.
+# kind `verbalize`: input = a V stream (symbol names) as the runtime serializes
+#                  it (ORDER applied); expected = the spoken bytes of the toy
+#                  verbalizer, or `FAIL` when no reader accepts the stream --
+#                  the verbalizer never copies bytes.
+#
+# ---------------------------------------------------------------- well-formed
+parse	<WORD> h e l l o	# hello
+parse	<MARK> ,	% ,
+parse	<MARK> !	% \!
+parse	<DIRECTIVE> < 5 0 0 >	! \<500>
+parse	<WORD> h i <MARK> . <WORD> b y e	# hi % . # bye
+parse	<Quantity> @integer 4 8 2 </>	<Quantity> @integer 482 </>
+parse	<Quantity> @integer 0 </>	<Quantity> @integer 0 </>
+parse	<Quantity> @sign n e g a t i v e @integer 5 </>	<Quantity> @sign negative @integer 5 </>
+parse	<Quantity> @unit c u r r - u s d @unit_written $ @integer 4 @decimal_tail 2 0 </>	<Quantity> @unit curr-usd @unit_written $ @integer 4 @decimal_tail 20 </>
+parse	<Quantity> @unit c u r r - e u r @unit_written <0xe2> <0x82> <0xac> @integer 1 2 @decimal_tail 5 0 </>	<Quantity> @unit curr-eur @unit_written € @integer 12 @decimal_tail 50 </>
+parse	<Quantity> @unit c u r r - u s d @unit_written $ @integer 1 2 0 0 ~grouping h u n d r e d s </>	<Quantity> @unit curr-usd @unit_written $ @integer 1200 ~grouping hundreds </>
+parse	<Quantity> @integer 7 ~grouping p a i r s ~grouping h u n d r e d s </>	<Quantity> @integer 7 ~grouping pairs ~grouping hundreds </>
+parse	<Identifier> @scheme t e l e p h o n e @separator p a r e n @segment 4 1 2 @separator s p a c e @segment 5 5 3 @separator h y p h e n @segment 7 8 3 3 </>	<Identifier> @scheme telephone @separator paren @segment 412 @separator space @segment 553 @separator hyphen @segment 7833 </>
+parse	<TemporalName> @written_order m d @month 4 @day 2 0 </>	<TemporalName> @written_order md @month 4 @day 20 </>
+parse	<DistributivePair> @role o u t _ o f @part <Quantity> @integer 4 </> @part <Quantity> @integer 2 0 </> </>	<DistributivePair> @role out_of @part <Quantity> @integer 4 </> @part <Quantity> @integer 20 </> </>
+parse	<HeadedNumber> @head_position b e f o r e @head <Text> @words F l i g h t </> @number <Identifier> @scheme t r a n s i t @separator n o n e @segment 4 8 2 </> </>	<HeadedNumber> @head_position before @head <Text> @words Flight </> @number <Identifier> @scheme transit @separator none @segment 482 </> </>
+parse	<Sequence> @item <Text> @words F l i g h t </> @item <Quantity> @integer 4 8 2 </> </>	<Sequence> @item <Text> @words Flight </> @item <Quantity> @integer 482 </> </>
+parse	<Interval> @from <Quantity> @integer 1 </> @to <Quantity> @integer 2 </> @unit h o u r @unit_written h </>	<Interval> @from <Quantity> @integer 1 </> @to <Quantity> @integer 2 </> @unit hour @unit_written h </>
+# a rate is its unit over one repeated per_unit per denominator unit, in written order
+parse	<Quantity> @integer 5 @unit m i c r o g r a m @per_unit k i l o g r a m @per_unit m i n u t e @unit_written m c g / k g / m i n </>	<Quantity> @integer 5 @unit microgram @per_unit kilogram @per_unit minute @unit_written mcg/kg/min </>
+# empty text values are legal: a FIELD directly followed by the next label
+parse	<Quantity> @integer </>	<Quantity> @integer </>
+parse	<Quantity> @integer @unit c u r r - u s d @unit_written $ </>	<Quantity> @integer @unit curr-usd @unit_written $ </>
+parse	<Quantity> @integer 4 ~grouping </>	<Quantity> @integer 4 ~grouping </>
+parse	<WORD>	#
+parse	<Quantity> </>	<Quantity> </>
+# a node with no members, nested
+parse	<Sequence> @item <Quantity> </> </>	<Sequence> @item <Quantity> </> </>
+# bytes >= 0x80: valid UTF-8 renders as the character
+parse	<WORD> C a f <0xc3> <0xa9>	# Café
+parse	<Quantity> @unit c u r r - e u r @unit_written <0xe2> <0x82> <0xac> @integer 5 </>	<Quantity> @unit curr-eur @unit_written € @integer 5 </>
+parse	<WORD> <0xe6> <0x97> <0xa5> <0xe6> <0x9c> <0xac>	# 日本
+# rendering escapes: < @ ~ # % ! \ are backslash-escaped in the rendering only
+parse	<WORD> a < b	# a\<b
+parse	<WORD> a @ b	# a\@b
+parse	<WORD> a ~ b	# a\~b
+parse	<WORD> a # b	# a\#b
+parse	<WORD> a % b	# a\%b
+parse	<WORD> a ! b	# a\!b
+parse	<WORD> a \ b	# a\\b
+parse	<WORD> a > b	# a>b
+parse	<WORD> " q "	# "q"
+parse	<MARK> (	% (
+parse	<Quantity> @integer 4 / 5 </>	<Quantity> @integer 4/5 </>
+# control bytes inside a value are not whitespace; they render as \xNN
+parse	<WORD> a <0x01> b	# a\x01b
+# the empty stream is a legal C stream (no tokens)
+parse
+# -------------------------------------------------------------- V mode
+parse_v	<Quantity> @integer 4 8 2 </>	<Quantity> @integer 482 </>
+parse_v	<HeadedNumber> @head <Text> @words F l i g h t </> </>	<HeadedNumber> @head <Text> @words Flight </> </>
+parse_v		ERROR EmptyStream
+parse_v	<WORD> h i	ERROR RootNotNode
+parse_v	<Quantity> </> <Quantity> </>	ERROR MultipleRoots
+parse_v	<Quantity> </> <WORD> x	ERROR MultipleRoots
+# --------------------------------------------------------------- malformed
+parse	</>	ERROR UnbalancedClose
+parse	<Quantity> @integer 4 </> </>	ERROR UnbalancedClose
+parse	<Quantity> @integer 4	ERROR UnterminatedNode
+parse	<Quantity> @part <Quantity> @integer 4 </>	ERROR UnterminatedNode
+parse	@integer 4	ERROR MemberOutsideNode
+parse	~grouping h u n d r e d s	ERROR MemberOutsideNode
+parse	<WORD> a @integer 4	ERROR MemberOutsideNode
+parse	4 2	ERROR BytesOutsideValue
+parse	<Quantity> @integer 4 </> 2	ERROR BytesOutsideValue
+parse	<Quantity> 4 </>	ERROR BytesOutsideValue
+parse	<Quantity> @part <Quantity> </> 4 </>	ERROR BytesOutsideValue
+parse	<Quantity> @part 4 <Quantity> </> </>	ERROR BytesOutsideValue
+parse	<Quantity> <Quantity> </> </>	ERROR BytesOutsideValue
+parse	<Quantity> @integer <WORD> x </>	ERROR TokenInsideNode
+parse	<Quantity> <MARK> . </>	ERROR TokenInsideNode
+parse	<Quantity> ~grouping <Quantity> </> </>	ERROR NodeInAttr
+parse	<WORD> a <0x20> b	ERROR WhitespaceInValue
+parse	<Quantity> @integer 4 <0x20> </>	ERROR WhitespaceInValue
+parse	<Quantity> @integer <0x09> 4 </>	ERROR WhitespaceInValue
+parse	<WORD> a <0xc2> <0xa0> b	ERROR WhitespaceInValue
+parse	<WORD> <0xc3>	ERROR InvalidUtf8
+parse	<Quantity> @integer <0xff> </>	ERROR InvalidUtf8
+parse	<WORD> <0xe2> <0x82>	ERROR InvalidUtf8
+parse	<WORD> a #quark=1	ERROR VersionSymbolInStream
+parse	#quark=1	ERROR VersionSymbolInStream
+# ------------------------------------------------------------- nesting
+# kind `nesting`: input = a depth N, the stream N nested `<Sequence> @item`
+# nodes, the innermost empty; expected = `ok` when it parses in C mode, or
+# `ERROR <code>`. The deepest stream a parser accepts.
+nesting	1024	ok
+nesting	1025	ERROR NestingTooDeep
+# ---------------------------------------------------- hand-written paths
+# Uniform segment rule: a token's segment runs from the arc carrying its
+# first label through the arc carrying its LAST OUTPUT-EMITTING label (CLOSE
+# for a node; the last content byte for WORD/MARK/DIRECTIVE); output-epsilon
+# arcs after that belong to no segment. S1: `$4,x` -> the node's span is
+# `$4`, 0-2, the deleted comma in no segment; S2: `$4,$5` -> 0-2 and 3-5;
+# S3: `x,$4` -> WORD 0-1 (the deleted comma after `x` is outside the WORD
+# too), node 2-4. The whitespace trim still applies (a leading space consumed
+# on the arc that emits a token's first label).
+path_manual	<epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> $ <epsilon> 4 <epsilon> , <epsilon> x	<Quantity> @unit c u r r - u s d @unit_written $ @integer 4 </> <epsilon> <WORD> x	$4,x	<Quantity> @unit curr-usd @unit_written $ @integer 4 </> # x	0-2 3-4	S1
+path_manual	<epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> $ <epsilon> 4 <epsilon> , <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> $ <epsilon> 5 <epsilon>	<Quantity> @unit c u r r - u s d @unit_written $ @integer 4 </> <epsilon> <Quantity> @unit c u r r - u s d @unit_written $ @integer 5 </>	$4,$5	<Quantity> @unit curr-usd @unit_written $ @integer 4 </> <Quantity> @unit curr-usd @unit_written $ @integer 5 </>	0-2 3-5	S2
+path_manual	<epsilon> x , <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> $ <epsilon> 4 <epsilon>	<WORD> x <epsilon> <Quantity> @unit c u r r - u s d @unit_written $ @integer 4 </>	x,$4	# x <Quantity> @unit curr-usd @unit_written $ @integer 4 </>	0-1 2-4	S3
+# -------------------------------------------------------------- verbalize
+verbalize	<Quantity> @integer 4 8 2 </>	four hundred eighty-two
+verbalize	<Quantity> @integer 0 </>	zero
+verbalize	<Quantity> @integer 9 9 9 9 </>	nine thousand nine hundred ninety-nine
+verbalize	<Quantity> @integer 1 2 3 4 5 </>	FAIL
+verbalize	<Quantity> @sign n e g a t i v e @integer 5 </>	minus five
+verbalize	<Quantity> @numerator 4 @denominator 2 0 </>	four twentieths
+verbalize	<Quantity> @numerator 1 @denominator 4 </>	one fourth
+verbalize	<Quantity> @integer 4 @unit c u r r - u s d @unit_written $ @decimal_tail 2 0 </>	four dollars and twenty cents
+verbalize	<Quantity> @integer 1 @unit c u r r - u s d @unit_written $ </>	one dollar
+verbalize	<Quantity> @integer 1 @unit c u r r - e u r @unit_written <0xe2> <0x82> <0xac> @decimal_tail 0 1 </>	one euro and one cent
+verbalize	<Quantity> @integer 5 @unit c u r r - e u r @unit_written <0xe2> <0x82> <0xac> </>	five euros
+verbalize	<Quantity> @integer 1 2 0 0 @unit c u r r - u s d @unit_written $ ~grouping h u n d r e d s </>	twelve hundred dollars
+verbalize	<Quantity> @integer 1 2 0 0 @unit c u r r - u s d @unit_written $ ~grouping p a i r s </>	one thousand two hundred dollars
+verbalize	<Quantity> @integer 1 2 0 0 @unit c u r r - u s d @unit_written $ </>	one thousand two hundred dollars
+# the ORDER contract: money is integer, unit, decimal_tail -- any other order has no path
+verbalize	<Quantity> @unit c u r r - u s d @unit_written $ @integer 4 </>	FAIL
+verbalize	<Quantity> @integer 4 @decimal_tail 2 0 @unit c u r r - u s d @unit_written $ </>	FAIL
+# a shape without a reader has no path (no verbatim fallback)
+verbalize	<Quantity> @power 2 @integer 4 </>	FAIL
+verbalize	<Quantity> @integer 4 @unit c u r r - x x x @unit_written X </>	FAIL
+verbalize	<Identifier> @scheme u n k n o w n @separator n o n e @segment 4 8 2 </>	four eight two
+verbalize	<Identifier> @scheme t e l e p h o n e @separator n o n e @segment 5 5 5 @separator h y p h e n @segment 0 1 4 7 </>	five five five, zero one four seven
+verbalize	<Identifier> @scheme t e l e p h o n e @country_code 1 @separator h y p h e n @segment 4 1 2 @separator h y p h e n @segment 5 5 3 @separator h y p h e n @segment 7 8 3 3 </>	one, four one two, five five three, seven eight three three
+verbalize	<Identifier> @scheme t r a n s i t @separator n o n e @segment 4 8 2 </>	four eighty-two
+verbalize	<Identifier> @scheme r o o m @separator n o n e @segment 1 6 1 2 </>	sixteen twelve
+verbalize	<Identifier> @scheme p o s t a l @separator n o n e @segment 0 2 1 3 9 </>	FAIL
+verbalize	<TemporalName> @written_order m d @month 4 @day 2 0 </>	april twentieth
+verbalize	<TemporalName> @written_order d m @day 2 0 @month 4 </>	the twentieth of april
+verbalize	<TemporalName> @written_order m d y @month 4 @day 2 0 @year 2 0 2 6 </>	april twentieth, twenty twenty-six
+verbalize	<TemporalName> @written_order m d @day 2 0 @month 4 </>	FAIL
+verbalize	<DistributivePair> @role o u t _ o f @part <Quantity> @integer 4 </> @part <Quantity> @integer 2 0 </> </>	four out of twenty
+verbalize	<HeadedNumber> @head_position b e f o r e @head <Text> @words F l i g h t </> @number <Identifier> @scheme t r a n s i t @separator n o n e @segment 4 8 2 </> </>	Flight four eighty-two
+verbalize	<HeadedNumber> @head_position b e f o r e @head <Text> @words F l i g h t s </> @number <Identifier> @scheme t r a n s i t @separator n o n e @segment 4 8 2 </> @coordinator <Text> @words a n d </> @number <Identifier> @scheme t r a n s i t @separator n o n e @segment 4 8 3 </> </>	Flights four eighty-two and four eighty-three
+# a Text node is only read nested (the toy has no top-level Text reader)
+verbalize	<Text> @words h i </>	FAIL
+# ------------------------------------------------------------- paths
+path	<epsilon> I t <0x20> <epsilon> c o s t s <0x20> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> $ <epsilon> 4 . <epsilon> 2 0 <epsilon> <epsilon> .	<WORD> I t <epsilon> <WORD> c o s t s <epsilon> <Quantity> @unit c u r r - u s d @unit_written $ @integer 4 <epsilon> @decimal_tail 2 0 </> <MARK> .	It costs $4.20.	# It # costs <Quantity> @unit curr-usd @unit_written $ @integer 4 @decimal_tail 20 </> % .	0-2 3-8 9-14 14-15
+path	<epsilon> L u n c h <0x20> <epsilon> w a s <0x20> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <0xe2> <0x82> <0xac> <epsilon> 5 <epsilon> <epsilon> .	<WORD> L u n c h <epsilon> <WORD> w a s <epsilon> <Quantity> @unit c u r r - e u r @unit_written <0xe2> <0x82> <0xac> @integer 5 </> <MARK> .	Lunch was €5.	# Lunch # was <Quantity> @unit curr-eur @unit_written € @integer 5 </> % .	0-5 6-9 10-12 12-13
+path	<epsilon> C a f <0xc3> <0xa9> <0x20> <epsilon> s e a t s <0x20> <epsilon> <epsilon> 4 8 <epsilon> <epsilon> .	<WORD> C a f <0xc3> <0xa9> <epsilon> <WORD> s e a t s <epsilon> <Quantity> @integer 4 8 </> <MARK> .	Café seats 48.	# Café # seats <Quantity> @integer 48 </> % .	0-4 5-10 11-13 13-14
+path	<epsilon> C a l l <0x20> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> ( <epsilon> 4 1 2 ) <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <0x20> <epsilon> 5 5 3 <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> - <epsilon> 7 8 3 3 <epsilon> <epsilon> .	<WORD> C a l l <epsilon> <Identifier> @scheme t e l e p h o n e @separator p a r e n <epsilon> @segment 4 1 2 <epsilon> @separator s p a c e <epsilon> @segment 5 5 3 @separator h y p h e n <epsilon> @segment 7 8 3 3 </> <MARK> .	Call (412) 553-7833.	# Call <Identifier> @scheme telephone @separator paren @segment 412 @separator space @segment 553 @separator hyphen @segment 7833 </> % .	0-4 5-19 19-20
+path	<epsilon> W a i t <epsilon> , <0x20> <epsilon> < 5 0 0 > <0x20> <epsilon> t h e n <0x20> <epsilon> g o <epsilon> .	<WORD> W a i t <MARK> , <epsilon> <DIRECTIVE> < 5 0 0 > <epsilon> <WORD> t h e n <epsilon> <WORD> g o <MARK> .	Wait, <500> then go.	# Wait % , ! \<500> # then # go % .	0-4 4-5 6-11 12-16 17-19 19-20
+path	<epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> F l i g h t <epsilon> <0x20> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> 4 8 2 <epsilon> <epsilon> <0x20> <epsilon> i s <0x20> <epsilon> d e l a y e d <epsilon> .	<HeadedNumber> @head_position b e f o r e @head <Text> @words F l i g h t </> <epsilon> @number <Identifier> @scheme t r a n s i t @separator n o n e @segment 4 8 2 </> </> <epsilon> <WORD> i s <epsilon> <WORD> d e l a y e d <MARK> .	Flight 482 is delayed.	<HeadedNumber> @head_position before @head <Text> @words Flight </> @number <Identifier> @scheme transit @separator none @segment 482 </> </> # is # delayed % .	0-10 11-13 14-21 21-22
+path	<epsilon> T h e <0x20> <epsilon> f e e <0x20> <epsilon> ( <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> <epsilon> $ <epsilon> 4 . <epsilon> 2 0 <epsilon> <epsilon> ) <0x20> <epsilon> i s <0x20> <epsilon> d u e <epsilon> .	<WORD> T h e <epsilon> <WORD> f e e <epsilon> <MARK> ( <Quantity> @unit c u r r - u s d @unit_written $ @integer 4 <epsilon> @decimal_tail 2 0 </> <MARK> ) <epsilon> <WORD> i s <epsilon> <WORD> d u e <MARK> .	The fee ($4.20) is due.	# The # fee % ( <Quantity> @unit curr-usd @unit_written $ @integer 4 @decimal_tail 20 </> % ) # is # due % .	0-3 4-7 8-9 9-14 14-15 16-18 19-22 22-23
+path	<0x20> <0x20> <epsilon> s p a c e d <0x20> <0x20> <0x20> <epsilon> o u t <0x20> <0x20>	<epsilon> <epsilon> <WORD> s p a c e d <epsilon> <epsilon> <epsilon> <WORD> o u t <epsilon> <epsilon>	  spaced   out  	# spaced # out	2-8 11-14
